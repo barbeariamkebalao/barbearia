@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compartilhar Agendamento | MK e BALÃO</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#0A0A0A', chalk: '#F4F4F2', surface: '#141414',
+                        heritage: { red: '#D32B2F', blue: '#1E4371', gold: '#D4AF37' }
+                    },
+                    fontFamily: {
+                        'brush':          ['"Permanent Marker"', 'cursive'],
+                        'sans-condensed': ['"Oswald"', 'sans-serif'],
+                        'sans-body':      ['"Inter"', 'sans-serif'],
+                    },
+                    borderWidth: { 'classic': '2px' }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+
+    <style>
+        .agent-card {
+            background: #141414;
+            border: 2px solid rgba(244,244,242,0.08);
+            transition: border-color 0.2s, transform 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .agent-card:hover {
+            border-color: rgba(211,43,47,0.4);
+            transform: translateY(-2px);
+        }
+        .agent-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, rgba(211,43,47,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .copy-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(244,244,242,0.15);
+            background: transparent;
+            color: rgba(244,244,242,0.6);
+            font-family: 'Oswald', sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+            flex: 1;
+        }
+        .copy-btn:hover {
+            border-color: rgba(244,244,242,0.4);
+            color: #F4F4F2;
+        }
+        .copy-btn.copied {
+            border-color: #D4AF37;
+            color: #D4AF37;
+        }
+        .wa-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(37,211,102,0.25);
+            background: transparent;
+            color: rgba(37,211,102,0.6);
+            font-family: 'Oswald', sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+            text-decoration: none;
+            flex: 1;
+        }
+        .wa-btn:hover {
+            border-color: rgba(37,211,102,0.6);
+            color: #25D366;
+        }
+        .link-preview {
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            color: rgba(244,244,242,0.2);
+            word-break: break-all;
+            line-height: 1.5;
+            padding: 10px 12px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(244,244,242,0.05);
+            user-select: all;
+        }
+        .photo-wrap {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(244,244,242,0.12);
+            flex-shrink: 0;
+        }
+        .card-geral {
+            border-color: rgba(212,175,55,0.2);
+        }
+        .card-geral:hover {
+            border-color: rgba(212,175,55,0.5);
+        }
+        .toast-share {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #141414;
+            border: 1px solid rgba(244,244,242,0.15);
+            color: #F4F4F2;
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 10px 20px;
+            opacity: 0;
+            transition: opacity 0.25s, transform 0.25s;
+            pointer-events: none;
+            z-index: 999;
+            white-space: nowrap;
+        }
+        .toast-share.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body class="font-sans-body antialiased bg-midnight text-chalk min-h-screen flex flex-col selection:bg-heritage-red selection:text-chalk">
+
+    <div class="texture-overlay"></div>
+
+    <!-- HEADER -->
+    <header class="flex-shrink-0 border-b border-chalk/8 bg-midnight/95 backdrop-blur-md">
+        <div class="max-w-3xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <img src="assets/images/logo-semfundo.png" alt="MK e BALÃO" class="h-8 w-auto object-contain">
+                <span class="font-sans-condensed text-[9px] uppercase tracking-[0.3em] text-heritage-red">Compartilhar Agendamento</span>
+            </div>
+            <a href="index.html" class="font-sans-condensed text-[9px] uppercase tracking-widest text-chalk/25 hover:text-chalk transition-colors">
+                ← Site
+            </a>
+        </div>
+        <div class="h-0.5 barber-pole-bg"></div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-5 py-12">
+
+        <!-- Título -->
+        <div class="mb-10">
+            <h1 class="font-brush text-4xl text-chalk mb-2">Links de Agendamento</h1>
+            <p class="font-sans-body text-xs text-chalk/35 leading-relaxed">
+                Copie e envie o link do seu assistente pessoal para o cliente — ele cai direto no chat de agendamento com você já selecionado.
+            </p>
+        </div>
+
+        <!-- Cards dos barbeiros -->
+        <div class="space-y-4 mb-10" id="cards-container"></div>
+
+        <!-- Divider -->
+        <div class="border-t border-chalk/8 pt-8">
+            <p class="font-sans-condensed text-[9px] uppercase tracking-[0.3em] text-chalk/20 mb-4">Link Geral</p>
+            <!-- Card Geral -->
+            <div class="agent-card card-geral p-5" id="card-geral">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 border border-heritage-gold/30 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-heritage-gold/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-sans-condensed text-base uppercase tracking-widest font-bold text-chalk">Assistente Geral</h3>
+                        <p class="font-sans-body text-xs text-chalk/35 mt-0.5">Cliente escolhe o barbeiro — ideal para divulgação no Instagram</p>
+                    </div>
+                </div>
+                <div class="link-preview mb-3" id="link-geral-preview"></div>
+                <div class="flex gap-2">
+                    <button class="copy-btn" onclick="copyLink('link-geral-preview', this)">
+                        <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <span class="btn-label">Copiar Link</span>
+                    </button>
+                    <a class="wa-btn" id="wa-geral" href="#" target="_blank" rel="noopener">
+                        <svg class="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        Enviar no Zap
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-chalk/8 py-5 flex-shrink-0">
+        <div class="max-w-3xl mx-auto px-5">
+            <p class="font-sans-condensed text-[9px] uppercase tracking-widest text-chalk/15 text-center">MK e BALÃO Barbearia — Links para clientes</p>
+        </div>
+    </footer>
+
+    <!-- TOAST -->
+    <div id="toast-share" class="toast-share"></div>
+
+    <script>
+    (function () {
+        const BASE = 'https://barbeariamkebalao.github.io/barbearia/';
+
+        const BARBERS = [
+            {
+                key:     'maikon',
+                name:    'Maikon (MK)',
+                role:    'Mestre Visagista • Fade & Colorimetria',
+                file:    'assistente-mk.html',
+                photo:   'assets/images/barbeiro-maikon.png',
+                color:   'heritage-red',
+            },
+            {
+                key:     'gabriel',
+                name:    'Gabriel',
+                role:    'Barba Clássica • Corte Tradicional',
+                file:    'assistente-gabriel.html',
+                photo:   'assets/images/barbeiro-gabriel.png',
+                color:   'heritage-red',
+            },
+            {
+                key:     'balao',
+                name:    'Daniel Balão',
+                role:    'Colorimetria • Platinado & Nevou',
+                file:    'assistente-daniel.html',
+                photo:   'assets/images/barbeiro-daniel.png',
+                color:   'heritage-red',
+            },
+        ];
+
+        const GERAL_URL = BASE + 'assistente-agendameto.html';
+        const MSG_GERAL = encodeURIComponent(
+            '✂️ *MK e BALÃO Barbearia*\n\nOlá! Agende seu horário pelo nosso assistente:\n' + GERAL_URL
+        );
+
+        // Preenche link geral
+        document.getElementById('link-geral-preview').textContent = GERAL_URL;
+        document.getElementById('wa-geral').href = 'https://wa.me/?text=' + MSG_GERAL;
+
+        // Renderiza cards
+        const container = document.getElementById('cards-container');
+        BARBERS.forEach(b => {
+            const url = BASE + b.file;
+            const msg = encodeURIComponent(
+                '✂️ *MK e BALÃO Barbearia*\n\nOlá! Agende seu horário comigo, ' + b.name.split(' ')[0] + ':\n' + url
+            );
+
+            const card = document.createElement('div');
+            card.className = 'agent-card p-5';
+
+            card.innerHTML =
+                '<div class="flex items-center gap-4 mb-4">' +
+                    '<div class="photo-wrap">' +
+                        '<img src="' + b.photo + '" alt="' + b.name + '" class="w-full h-full object-cover object-top" onerror="this.style.opacity=\'0\'">' +
+                    '</div>' +
+                    '<div class="flex-1 min-w-0">' +
+                        '<h3 class="font-sans-condensed text-lg uppercase tracking-widest font-bold text-chalk">' + b.name + '</h3>' +
+                        '<p class="font-sans-body text-xs text-chalk/35 mt-0.5">' + b.role + '</p>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="link-preview mb-3" id="link-' + b.key + '">' + url + '</div>' +
+                '<div class="flex gap-2">' +
+                    '<button class="copy-btn" onclick="copyLink(\'link-' + b.key + '\', this)">' +
+                        '<svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>' +
+                        '<span class="btn-label">Copiar Link</span>' +
+                    '</button>' +
+                    '<a class="wa-btn" href="https://wa.me/?text=' + msg + '" target="_blank" rel="noopener">' +
+                        '<svg class="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>' +
+                        'Enviar no Zap' +
+                    '</a>' +
+                '</div>';
+
+            container.appendChild(card);
+        });
+
+        // Função copiar
+        window.copyLink = function (elId, btn) {
+            const text = document.getElementById(elId).textContent.trim();
+            const label = btn.querySelector('.btn-label');
+
+            const doFeedback = () => {
+                btn.classList.add('copied');
+                label.textContent = 'Copiado!';
+                showToast('Link copiado ✓');
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    label.textContent = 'Copiar Link';
+                }, 2200);
+            };
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(doFeedback).catch(() => fallback(text, doFeedback));
+            } else {
+                fallback(text, doFeedback);
+            }
+        };
+
+        function fallback(text, cb) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            cb();
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast-share');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2000);
+        }
+    })();
+    </script>
+</body>
+</html>

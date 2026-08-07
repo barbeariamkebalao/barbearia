@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MK e BALÃO | Barbearia Clássica & Colorimetria</title>
+  <meta name="description" content="Fade impecável, tesoura precisa e colorimetria avançada em Piraju, SP. Agende seu horário.">
+
+  <!--
+    FOLHAS DE ESTILO — ordem importa (cascade intencional)
+    ┌─ tokens.css      → variáveis CSS (cores, fontes, bordas, scrollbar)
+    ├─ animations.css  → keyframes + classes .animate-* + .reveal-element
+    └─ components.css  → componentes reutilizáveis (.btn-*, .modal-*, .toast, etc.)
+  -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <!--
+    TAILWIND CDN + CONFIG
+    Extende o tema padrão com os tokens do design system:
+      colors  → midnight / chalk / heritage.{red,blue,gold} / surface
+      fonts   → brush (Permanent Marker) / sans-condensed (Oswald) / sans-body (Inter)
+      borders → 'classic' = 2px (usado como border-classic no HTML)
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0A0A0A',
+            chalk:    '#F4F4F2',
+            heritage: { red: '#D32B2F', blue: '#1E4371', gold: '#D4AF37' },
+            surface:  '#141414',
+          },
+          fontFamily: {
+            'brush':         ['"Permanent Marker"', 'cursive'],
+            'sans-condensed':['"Oswald"', 'sans-serif'],
+            'sans-body':     ['"Inter"', 'sans-serif'],
+          },
+          borderWidth: { 'classic': '2px' },
+        }
+      }
+    }
+  </script>
+
+  <!--
+    ESTILOS INLINE MÍNIMOS — só o que não pode viver nos arquivos externos:
+    · #navbar.scrolled  → estado dinâmico adicionado via JS (main.js)
+    · select option     → hack de cor de fundo para o <select> no modal
+                          (Tailwind não consegue estilizar <option> cross-browser)
+  -->
+  <style>
+    #navbar.scrolled { padding-top: 0.5rem; padding-bottom: 0.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    select option    { background-color: #141414; }
+  </style>
+</head>
+
+<body class="font-sans-body antialiased relative">
+
+  <!-- Overlay de textura grain (SVG noise, opacity 3%) — components.css -->
+  <div class="texture-overlay"></div>
+
+  <!--
+  ═══════════════════════════════════════════════════════════
+   ÍNDICE DE SEÇÕES — index.html
+  ═══════════════════════════════════════════════════════════
+   [NAV]   Navbar           — fixo, efeito scrolled via main.js
+   [HERO]  Hero             — logo + parallax + CTAs de agendamento
+   [TICK]  Ticker bar       — faixa animada de destaque (vermelho)
+   [SVC]   Serviços         — grid de cards dos serviços oferecidos
+   [EQP]   Equipe           — cards de foto dos barbeiros (3 cols)
+   [SOBRE] Nossa História   — layout editorial 2 cols + bio cards
+   [DEP]   Depoimentos      — 3 cards de avaliação com estrelas
+   [GAL]   Galeria          — grid de fotos com overlay Instagram
+   [CLUBE] Clube MK & Balão — planos de assinatura Respeito/Patrão
+   [LOC]   Localização      — endereço, horários + mapa placeholder
+   [FAQ]   Dúvidas Freq.    — accordion exclusivo via main.js
+   [FOOT]  Footer           — logo escudo + links + copyright
+   [MODAL] Modal rápido     — agendamento express (não o de 5 etapas)
+   [WAP]   WhatsApp FAB     — botão flutuante com ping animation
+   [JS]    Scripts          — main.js (carregado no final do body)
+  ═══════════════════════════════════════════════════════════
+  -->
+
+  <!-- ── [NAV] Navbar ─────────────────────────────────────
+       Fixo no topo (z-40). Após 50px de scroll, main.js
+       adiciona .scrolled → comprime padding + adiciona sombra.
+       Mobile: hambúrguer toggle #mobile-menu.
+  ────────────────────────────────────────────────────────── -->
+  <nav id="navbar" class="fixed w-full z-40 top-0 border-b-classic border-chalk/20 bg-midnight/80 backdrop-blur-md transition-all duration-300 py-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+
+        <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+          <img src="assets/images/logo-semfundo.png" alt="MK e BALÃO Barbearia" class="h-12 w-auto object-contain">
+        </div>
+
+        <div class="hidden md:flex items-center space-x-8 font-sans-condensed tracking-widest uppercase text-sm">
+          <a href="#servicos"    class="text-chalk hover:text-heritage-red transition-colors">Serviços</a>
+          <a href="#sobre"       class="text-chalk hover:text-heritage-red transition-colors">Sobre</a>
+          <a href="#clube"       class="text-chalk hover:text-heritage-red transition-colors">Clube</a>
+          <a href="#galeria"     class="text-chalk hover:text-heritage-red transition-colors">Trabalho</a>
+          <a href="#localizacao" class="text-chalk hover:text-heritage-red transition-colors">Localização</a>
+          <!-- Acesso ao hub interno -->
+          <button onclick="irParaHub()" title="Área Interna"
+             class="w-8 h-8 border border-chalk/20 hover:border-heritage-red flex items-center justify-center text-chalk/30 hover:text-heritage-red transition-colors"
+             aria-label="Portal Interno">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="square" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+          </button>
+          <button onclick="openModal()" class="group relative px-6 py-2 border-classic border-chalk bg-transparent text-chalk font-bold overflow-hidden">
+            <span class="absolute inset-0 w-full h-full bg-heritage-red -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out"></span>
+            <span class="relative z-10 group-hover:text-chalk">Agendar Horário</span>
+          </button>
+        </div>
+
+        <div class="md:hidden flex items-center">
+          <button id="mobile-menu-btn" class="text-chalk hover:text-heritage-red focus:outline-none">
+            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t-classic border-chalk/20 bg-midnight absolute w-full">
+      <div class="px-4 pt-4 pb-6 space-y-4 font-sans-condensed tracking-widest uppercase text-center">
+        <a href="#servicos"    class="block text-chalk mobile-link">Serviços</a>
+        <a href="#sobre"       class="block text-chalk mobile-link">Sobre</a>
+        <a href="#clube"       class="block text-chalk mobile-link">Clube</a>
+        <a href="#galeria"     class="block text-chalk mobile-link">Trabalho</a>
+        <a href="#localizacao" class="block text-chalk mobile-link">Localização</a>
+        <button onclick="openModal()" class="w-full mt-4 border-classic border-chalk bg-heritage-red text-chalk px-6 py-3 font-bold">
+          Agendar Horário
+        </button>
+        <button onclick="irParaHub()" class="w-full block border border-chalk/15 text-chalk/35 py-2 text-[10px] font-sans-condensed uppercase tracking-[0.3em] hover:text-chalk/60 transition-colors mt-2">
+          Portal Interno
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── [HERO] Hero ─────────────────────────────────────────
+       Logo principal + blobs atmosféricos + grid overlay.
+       · Orbe pulsante atrás do logo → animate-glow-pulse (animations.css)
+       · Parallax do logo ao mover o mouse → class="hero-logo" + main.js
+       · Botão primário com shimmer contínuo → .btn-shimmer-wrap
+       · Scroll indicator com "ROLAR" + seta bounce
+  ────────────────────────────────────────────────────────── -->
+  <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-[90vh] flex flex-col items-center justify-center">
+
+    <!-- Atmospheric background layers -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-heritage-red/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-heritage-blue/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/3 right-1/4 w-56 h-56 bg-heritage-red/8 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Subtle grid overlay -->
+    <div class="absolute inset-0 pointer-events-none opacity-[0.025]"
+         style="background-image: linear-gradient(rgba(244,244,242,1) 1px, transparent 1px), linear-gradient(90deg, rgba(244,244,242,1) 1px, transparent 1px); background-size: 64px 64px;"></div>
+
+    <!-- Barber poles -->
+    <div class="absolute left-4 top-1/4 w-3 h-64 barber-pole-bg animate-pole-slide opacity-40 hidden lg:block transform -skew-y-12"></div>
+    <div class="absolute right-4 bottom-1/4 w-3 h-64 barber-pole-bg animate-pole-slide animate-reverse opacity-40 hidden lg:block transform skew-y-12"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center w-full">
+
+      <!-- Logo with pulsing glow orb -->
+      <div class="flex justify-center mb-8 reveal-element relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 md:w-80 md:h-80 bg-heritage-red/20 rounded-full blur-3xl animate-glow-pulse pointer-events-none"></div>
+        <img src="assets/images/logo-semfundo.png" alt="MK e BALÃO Barbearia"
+             class="hero-logo relative z-10 w-72 md:w-96 lg:w-[480px] h-auto object-contain transition-transform duration-75 ease-out will-change-transform">
+      </div>
+
+      <!-- Divider with tagline -->
+      <div class="flex items-center justify-center w-full max-w-3xl mx-auto mb-10 reveal-element delay-200">
+        <div class="h-px bg-gradient-to-r from-transparent via-chalk/40 to-chalk/40 w-full"></div>
+        <span class="px-6 font-sans-condensed uppercase tracking-widest text-sm text-chalk/70 whitespace-nowrap">O Ritual do Homem Moderno</span>
+        <div class="h-px bg-gradient-to-l from-transparent via-chalk/40 to-chalk/40 w-full"></div>
+      </div>
+
+      <!-- Subheading -->
+      <p class="font-sans-body text-lg md:text-xl text-chalk/60 max-w-xl mx-auto mb-12 font-light leading-relaxed reveal-element delay-300">
+        Fade impecável, tesoura precisa e colorimetria avançada.<br class="hidden md:block">
+        <span class="text-chalk/80">Mais que um corte — mantemos vivas as raízes do ofício.</span>
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-5 reveal-element delay-400">
+        <button onclick="openModal()"
+                class="btn-primary btn-shimmer-wrap w-full sm:w-auto px-10 py-4 text-lg shadow-[6px_6px_0px_0px_rgba(244,244,242,0.08)] hover:shadow-[2px_2px_0px_0px_rgba(244,244,242,0.08)] hover:translate-x-1 hover:translate-y-1 transition-all duration-200">
+          Agendar Agora
+        </button>
+        <a href="#servicos"
+           class="btn-outline w-full sm:w-auto px-10 py-4 text-lg hover:-translate-y-0.5 transition-transform duration-200">
+          Ver Serviços
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden md:flex flex-col items-center gap-2 animate-bounce opacity-40">
+      <span class="font-sans-condensed text-[9px] uppercase tracking-[0.3em] text-chalk">Rolar</span>
+      <svg class="w-5 h-5 text-chalk" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ── [TICK] Ticker Bar ───────────────────────────────────
+       Faixa vermelha com texto animado (scroll infinito mobile,
+       centralizado no desktop). Duplica o conteúdo para criar
+       o loop seamless → .animate-ticker (animations.css).
+  ────────────────────────────────────────────────────────── -->
+  <div class="border-y-classic border-chalk bg-heritage-red overflow-hidden py-4">
+    <div class="flex whitespace-nowrap font-sans-condensed uppercase tracking-widest text-chalk font-bold text-lg md:text-xl md:justify-center">
+      <div class="flex animate-ticker md:animate-none">
+        <span class="mx-6">★ 5.0 AVALIAÇÕES</span>
+        <span class="mx-6 hidden md:inline">•</span>
+        <span class="mx-6">AMBIENTE CLIMATIZADO</span>
+        <span class="mx-6 hidden md:inline">•</span>
+        <span class="mx-6">ATENDIMENTO PREMIUM</span>
+        <span class="mx-6 hidden md:inline">•</span>
+        <span class="mx-6">PIRAJU - SP</span>
+        <!-- duplicate for seamless loop on mobile -->
+        <span class="mx-6 md:hidden">★ 5.0 AVALIAÇÕES</span>
+        <span class="mx-6 md:hidden">AMBIENTE CLIMATIZADO</span>
+        <span class="mx-6 md:hidden">ATENDIMENTO PREMIUM</span>
+        <span class="mx-6 md:hidden">PIRAJU - SP</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── [SVC] Serviços ──────────────────────────────────────
+       Grid 2 cols (md: 4 cols) com cards de serviço estáticos.
+       Informativo — seleção real acontece em agendamento.html.
+       .service-card e hover definidos em components.css.
+  ────────────────────────────────────────────────────────── -->
+  <section id="servicos" class="py-24 bg-surface relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal-element">
+        <h3 class="font-sans-condensed text-4xl md:text-5xl uppercase tracking-widest text-chalk mb-4">Serviços de Ofício</h3>
+        <div class="h-[2px] w-24 bg-heritage-red mx-auto mb-6"></div>
+        <p class="font-sans-body text-chalk/60 max-w-2xl mx-auto">Técnicas clássicas e modernas executadas com maestria. Escolha o seu estilo.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Fade -->
+        <div class="service-card group reveal-element delay-100">
+          <div class="flex justify-between items-start mb-6">
+            <div class="h-12 w-12 text-heritage-red group-hover:text-chalk transition-colors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="10" height="14" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><line x1="10" y1="13" x2="14" y2="13"/></svg>
+            </div>
+            <span class="font-sans-condensed text-xl font-bold text-chalk">R$ --</span>
+          </div>
+          <h4 class="font-sans-condensed text-2xl uppercase tracking-wider text-chalk mb-2">Corte Fade</h4>
+          <p class="font-sans-body text-chalk/60 text-sm">Degradê impecável, transição suave e acabamento milimétrico na navalha.</p>
+        </div>
+
+        <!-- Social -->
+        <div class="service-card group reveal-element delay-200">
+          <div class="flex justify-between items-start mb-6">
+            <div class="h-12 w-12 text-heritage-red group-hover:text-chalk transition-colors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <span class="font-sans-condensed text-xl font-bold text-chalk">R$ --</span>
+          </div>
+          <h4 class="font-sans-condensed text-2xl uppercase tracking-wider text-chalk mb-2">Corte Social</h4>
+          <p class="font-sans-body text-chalk/60 text-sm">O clássico bem alinhado. Perfeito para o ambiente corporativo, mantendo a postura.</p>
+        </div>
+
+        <!-- Tesoura -->
+        <div class="service-card group reveal-element delay-300">
+          <div class="flex justify-between items-start mb-6">
+            <div class="h-12 w-12 text-heritage-red group-hover:text-chalk transition-colors group-hover:animate-snip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+            </div>
+            <span class="font-sans-condensed text-xl font-bold text-chalk">R$ --</span>
+          </div>
+          <h4 class="font-sans-condensed text-2xl uppercase tracking-wider text-chalk mb-2">Corte na Tesoura</h4>
+          <p class="font-sans-body text-chalk/60 text-sm">Arte manual pura. Construção de formato, caimento e textura personalizados.</p>
+        </div>
+
+        <!-- Barba -->
+        <div class="service-card group reveal-element delay-100">
+          <div class="flex justify-between items-start mb-6">
+            <div class="h-12 w-12 text-heritage-red group-hover:text-chalk transition-colors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 4L12 13L9 10L18 1L21 4Z"/><path d="M12 13L4 21L1 18L9 10"/></svg>
+            </div>
+            <span class="font-sans-condensed text-xl font-bold text-chalk">R$ --</span>
+          </div>
+          <h4 class="font-sans-condensed text-2xl uppercase tracking-wider text-chalk mb-2">Barba Clássica</h4>
+          <p class="font-sans-body text-chalk/60 text-sm">Ritual com toalha quente, espuma densa, navalha afiada e hidratação com balm.</p>
+        </div>
+
+        <!-- Sobrancelha -->
+        <div class="service-card group reveal-element delay-200">
+          <div class="flex justify-between items-start mb-6">
+            <div class="h-12 w-12 text-heritage-red group-hover:text-chalk transition-colors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12c4-4 8-4 12 0s8 4 8 4"/><path d="M4 10c4-4 8-4 12 0"/></svg>
+            </div>
+            <span class="font-sans-condensed text-xl font-bold text-chalk">R$ --</span>
+          </div>
+          <h4 class="font-sans-condensed text-2xl uppercase tracking-wider text-chalk mb-2">Sobrancelha</h4>
+          <p class="font-sans-body text-chalk/60 text-sm">Limpeza geométrica na navalha para valorizar o olhar masculino sem perder a naturalidade.</p>
+        </div>
+
+        <!-- Colorimetria -->
+        <div class="service-card group reveal-element delay-300 relative overflow-hidden">
+          <div class="absolute right-0 top-0 w-16 h-16 bg-heritage-red/10 rounded-bl-full group-hover:bg-heritage-red/20 transition-colors"></div>
+          <div class="flex justify-between items-start mb-6 relative z-10">
+            <div class="h-12 w-12 text-heritage-red group-hover:text-chalk transition-colors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <span class="font-sans-condensed text-xl font-bold text-chalk">R$ --</span>
+          </div>
+          <h4 class="font-sans-condensed text-2xl uppercase tracking-wider text-chalk mb-2 relative z-10">Colorimetria</h4>
+          <p class="font-sans-body text-chalk/60 text-sm relative z-10">Especialistas em platinado ("nevou"), luzes, reflexo alinhado e camuflagem de brancos.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Barber Pole Divider ──────────────────────────────── -->
+  <div class="w-full h-4 barber-pole-bg border-y-classic border-chalk"></div>
+
+  <!-- ── [EQP] Equipe ────────────────────────────────────────
+       3 cards verticais no formato aspecto 3/4 com foto real
+       (fotomk.jpg / fotodaniel.jpeg / fotogabriel.jpeg).
+       Gradient overlay garante legibilidade do texto sobre foto.
+       Hover: scale-105 na imagem via group-hover do Tailwind.
+  ────────────────────────────────────────────────────────── -->
+  <section id="equipe" class="py-24 bg-midnight relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row items-center gap-16">
+
+        <div class="w-full lg:w-1/3 reveal-element">
+          <h3 class="font-brush text-5xl md:text-6xl text-chalk mb-4">A Resenha e o Talento</h3>
+          <h4 class="font-sans-condensed text-2xl uppercase tracking-widest text-heritage-red mb-8">Nossa Filosofia</h4>
+          <p class="font-sans-body text-chalk/80 mb-6 text-lg leading-relaxed">
+            A barbearia não é apenas sobre estética. É o "terceiro lugar" — longe de casa e do trabalho. É onde os homens se reúnem, conversam e mantêm vivos os rituais de cuidado pessoal.
+          </p>
+          <p class="font-sans-body text-chalk/80 mb-8 text-lg leading-relaxed">
+            Na <strong>MK e BALÃO</strong>, unimos a precisão geométrica dos cortes modernos com o respeito old-school da navalha. Somos artesãos da autoestima masculina.
+          </p>
+          <a href="https://www.instagram.com/barbeariamkebalao/" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 border-b-2 border-heritage-red pb-1 font-sans-condensed uppercase tracking-widest text-chalk hover:text-heritage-red transition-colors">
+            Siga nosso trabalho
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        <div class="w-full lg:w-2/3 relative reveal-element delay-200">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <!-- MK -->
+            <div class="border-classic border-chalk p-2 bg-surface transform hover:-translate-y-2 transition-transform duration-500 group relative">
+              <div class="absolute -top-3 -right-3 bg-heritage-red text-chalk font-sans-condensed text-[10px] uppercase tracking-widest px-3 py-1 border-classic border-chalk z-10">Fundador</div>
+              <div class="aspect-[3/4] bg-midnight border-classic border-chalk/30 relative overflow-hidden group-hover:border-heritage-red transition-colors">
+                <img src="assets/images/barbeiro-maikon.png" alt="MK — Mestre em Fade"
+                     class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/30 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-4 text-center">
+                  <span class="font-brush text-3xl text-chalk block leading-tight drop-shadow-lg">MK</span>
+                  <div class="h-px w-10 bg-heritage-red mx-auto my-2"></div>
+                  <span class="font-sans-condensed uppercase text-xs tracking-widest text-chalk/90 font-bold block">Mestre em Fade</span>
+                  <span class="font-sans-body text-[10px] text-chalk/60">Visagismo e Tesoura</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- BALÃO -->
+            <div class="border-classic border-chalk p-2 bg-surface transform translate-y-0 sm:translate-y-8 hover:-translate-y-2 transition-transform duration-500 group relative">
+              <div class="absolute -top-3 -right-3 bg-heritage-red text-chalk font-sans-condensed text-[10px] uppercase tracking-widest px-3 py-1 border-classic border-chalk z-10">Fundador</div>
+              <div class="aspect-[3/4] bg-midnight border-classic border-chalk/30 relative overflow-hidden group-hover:border-heritage-red transition-colors">
+                <img src="assets/images/barbeiro-daniel.png" alt="Balão — Colorimetria & Nevou"
+                     class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/30 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-4 text-center">
+                  <span class="font-brush text-3xl text-chalk block leading-tight drop-shadow-lg">BALÃO</span>
+                  <div class="h-px w-10 bg-heritage-red mx-auto my-2"></div>
+                  <span class="font-sans-condensed uppercase text-xs tracking-widest text-chalk/90 font-bold block">Especialista</span>
+                  <span class="font-sans-body text-[10px] text-chalk/60">Colorimetria & Nevou</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- GABRIEL -->
+            <div class="border-classic border-chalk p-2 bg-surface transform hover:-translate-y-2 transition-transform duration-500 group relative">
+              <div class="absolute -top-3 -right-3 bg-chalk text-midnight font-sans-condensed text-[10px] uppercase tracking-widest px-3 py-1 border-classic border-chalk z-10 font-bold">Barbeiro</div>
+              <div class="aspect-[3/4] bg-midnight border-classic border-chalk/30 relative overflow-hidden group-hover:border-heritage-red transition-colors">
+                <img src="assets/images/barbeiro-gabriel.png" alt="Gabriel Oliveira — Barba & Clássicos"
+                     class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/30 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-4 text-center">
+                  <span class="font-brush text-2xl text-chalk block leading-tight drop-shadow-lg">GABRIEL</span>
+                  <span class="font-sans-condensed uppercase text-sm text-chalk/70 block leading-none mb-1">OLIVEIRA</span>
+                  <div class="h-px w-10 bg-heritage-red mx-auto my-2"></div>
+                  <span class="font-sans-condensed uppercase text-xs tracking-widest text-chalk/90 font-bold block">Barba & Clássicos</span>
+                  <span class="font-sans-body text-[10px] text-chalk/60">Social e Alinhamento</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Sobre ─────────────────────────────────────────────── -->
+  <section id="sobre" class="py-24 bg-surface border-t-classic border-chalk/20 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-heritage-red/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-heritage-blue/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Editorial 2-col history header -->
+      <div class="lg:grid lg:grid-cols-2 lg:gap-20 lg:items-center mb-20 reveal-element">
+
+        <!-- Left: headline + pull quote -->
+        <div class="mb-12 lg:mb-0">
+          <p class="font-sans-condensed text-heritage-red uppercase tracking-[0.3em] text-xs mb-4">Quem Somos</p>
+          <h3 class="font-brush text-5xl md:text-6xl lg:text-7xl text-chalk leading-tight mb-8">Nossa<br>História</h3>
+          <blockquote class="border-l-4 border-heritage-red pl-6">
+            <p class="font-brush text-2xl md:text-3xl text-chalk/90 leading-snug">"Aqui cada corte é assinado com qualidade."</p>
+            <cite class="font-sans-condensed text-[10px] uppercase tracking-[0.25em] text-heritage-red mt-4 block not-italic">— Fundadores MK e Balão</cite>
+          </blockquote>
+        </div>
+
+        <!-- Right: body text -->
+        <div>
+          <div class="h-[2px] w-16 bg-heritage-red mb-8"></div>
+          <p class="font-sans-body text-chalk/60 text-base leading-relaxed mb-5">
+            A MK e Balão Barbearia nasceu da amizade entre dois barbeiros que acreditavam que uma boa barbearia vai muito além do corte de cabelo. Fundada por <strong class="text-chalk font-semibold">Maikon Dener (MK)</strong> e <strong class="text-chalk font-semibold">Daniel Ferreira (Balão)</strong>, a barbearia cresceu mantendo o mesmo propósito desde o primeiro dia: oferecer um atendimento de confiança, valorizar cada cliente e transformar um simples corte em um momento de conversa, descontração e cuidado.
+          </p>
+          <p class="font-sans-body text-chalk/60 text-base leading-relaxed">
+            Hoje, ao lado de <strong class="text-chalk font-semibold">Gabriel Oliveira</strong>, formamos uma equipe comprometida com a evolução constante — acompanhando tendências e aperfeiçoando técnicas sem perder aquilo que sempre fez parte da nossa essência: o <strong class="text-chalk font-semibold">respeito por quem senta na cadeira</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bio cards — individual stagger, hover lift, WhatsApp CTA -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Daniel -->
+        <div class="border-classic border-chalk/20 bg-midnight p-7 hover:border-heritage-red hover:-translate-y-2 hover:shadow-[0_24px_48px_rgba(0,0,0,0.5)] transition-all duration-300 text-center group flex flex-col reveal-element delay-100">
+          <div class="relative w-32 h-32 rounded-full border-classic border-chalk/20 mx-auto mb-5 overflow-hidden group-hover:border-heritage-red transition-colors duration-300 shrink-0">
+            <img src="assets/images/barbeiro-daniel.png" alt="Daniel Ferreira" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-heritage-red/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"></div>
+          </div>
+          <p class="font-sans-condensed text-[10px] uppercase tracking-widest text-heritage-red font-bold mb-1">Fundador da Barbearia</p>
+          <h4 class="font-brush text-3xl text-chalk mb-0.5">Daniel Balão</h4>
+          <p class="font-sans-condensed text-xs uppercase tracking-widest text-chalk/40 mb-4">Balão do Corte</p>
+          <p class="font-sans-body text-chalk/60 text-sm leading-relaxed mb-5 flex-1">Daniel construiu sua reputação com muito trabalho, técnica e um atendimento que faz o cliente se sentir em casa. Especialista em degradê limpo e acabamento na régua.</p>
+          <blockquote class="border-l-2 border-heritage-red pl-3 text-left mb-5">
+            <p class="font-sans-body text-chalk/40 text-xs italic">"Jesus is enough"</p>
+          </blockquote>
+          <a href="https://wa.me/5514996598304?text=Olá%20Daniel!%20Quero%20agendar%20um%20horário%20com%20você%20na%20MK%20e%20Balão." target="_blank" rel="noopener"
+             class="btn-outline py-2.5 text-xs w-full group-hover:bg-heritage-red group-hover:border-heritage-red group-hover:text-chalk transition-all duration-300">
+            Agendar com Daniel
+          </a>
+        </div>
+
+        <!-- Maikon -->
+        <div class="border-classic border-chalk/20 bg-midnight p-7 hover:border-heritage-red hover:-translate-y-2 hover:shadow-[0_24px_48px_rgba(0,0,0,0.5)] transition-all duration-300 text-center group flex flex-col reveal-element delay-200">
+          <div class="relative w-32 h-32 rounded-full border-classic border-chalk/20 mx-auto mb-5 overflow-hidden group-hover:border-heritage-red transition-colors duration-300 shrink-0">
+            <img src="assets/images/barbeiro-maikon.png" alt="Maikon Dener" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-heritage-red/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"></div>
+          </div>
+          <p class="font-sans-condensed text-[10px] uppercase tracking-widest text-heritage-red font-bold mb-1">Fundador da Barbearia</p>
+          <h4 class="font-brush text-3xl text-chalk mb-0.5">Maikon MK</h4>
+          <p class="font-sans-condensed text-xs uppercase tracking-widest text-chalk/40 mb-4">Master Barber & Visagista</p>
+          <p class="font-sans-body text-chalk/60 text-sm leading-relaxed mb-5 flex-1">Maikon une a tradição da barbearia com o estilo urbano. Focado em entregar sempre o melhor resultado, com aquele respeito e qualidade impecável.</p>
+          <blockquote class="border-l-2 border-heritage-red pl-3 text-left mb-5">
+            <p class="font-sans-body text-chalk/40 text-xs italic">"O clássico nunca sai de moda."</p>
+          </blockquote>
+          <a href="https://wa.me/5514998989521?text=Olá%20Maikon!%20Quero%20agendar%20um%20horário%20com%20você%20na%20MK%20e%20Balão." target="_blank" rel="noopener"
+             class="btn-outline py-2.5 text-xs w-full group-hover:bg-heritage-red group-hover:border-heritage-red group-hover:text-chalk transition-all duration-300">
+            Agendar com Maikon
+          </a>
+        </div>
+
+        <!-- Gabriel -->
+        <div class="border-classic border-chalk/20 bg-midnight p-7 hover:border-heritage-red hover:-translate-y-2 hover:shadow-[0_24px_48px_rgba(0,0,0,0.5)] transition-all duration-300 text-center group flex flex-col reveal-element delay-300">
+          <div class="relative w-32 h-32 rounded-full border-classic border-chalk/20 mx-auto mb-5 overflow-hidden group-hover:border-heritage-red transition-colors duration-300 shrink-0">
+            <img src="assets/images/barbeiro-gabriel.png" alt="Gabriel Oliveira" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-heritage-red/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"></div>
+          </div>
+          <p class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/40 font-bold mb-1">Barbeiro</p>
+          <h4 class="font-brush text-3xl text-chalk mb-0.5">Gabriel</h4>
+          <p class="font-sans-condensed text-xs uppercase tracking-widest text-chalk/40 mb-4">Barbeiro Profissional</p>
+          <p class="font-sans-body text-chalk/60 text-sm leading-relaxed mb-5 flex-1">Gabriel é o talento da nova geração. Com a mão leve e cortes precisos, ele garante um alinhamento perfeito e a sua autoestima no teto.</p>
+          <blockquote class="border-l-2 border-heritage-red pl-3 text-left mb-5">
+            <p class="font-sans-body text-chalk/40 text-xs italic">"O detalhe separa o bom do excelente."</p>
+          </blockquote>
+          <a href="https://wa.me/5514998918483?text=Olá%20Gabriel!%20Quero%20agendar%20um%20horário%20com%20você%20na%20MK%20e%20Balão." target="_blank" rel="noopener"
+             class="btn-outline py-2.5 text-xs w-full group-hover:bg-heritage-red group-hover:border-heritage-red group-hover:text-chalk transition-all duration-300">
+            Agendar com Gabriel
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── [DEP] Depoimentos ───────────────────────────────────
+       3 cards de avaliação com estrelas e foto de avatar.
+       Conteúdo estático — não conectado a nenhuma API.
+  ────────────────────────────────────────────────────────── -->
+  <section id="depoimentos" class="py-24 bg-surface border-t-classic border-chalk/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal-element">
+        <h3 class="font-sans-condensed text-4xl md:text-5xl uppercase tracking-widest text-chalk mb-4">A Voz da Bancada</h3>
+        <div class="h-[2px] w-24 bg-heritage-red mx-auto mb-6"></div>
+        <p class="font-sans-body text-chalk/60 max-w-2xl mx-auto">Não acredite apenas na nossa palavra. Veja o que quem senta na nossa cadeira tem a dizer.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Star SVG reutilizável inline -->
+        <div class="border-classic border-chalk/20 bg-midnight p-8 reveal-element delay-100 hover:border-heritage-red/50 transition-colors">
+          <div class="flex text-heritage-red mb-4">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="font-sans-body text-chalk/80 italic mb-6">"Melhor degradê de Piraju sem dúvidas. Ambiente top, a resenha é sempre garantida e o Balão acertou em cheio no meu platinado. Sou cliente fixo."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-chalk/10 flex items-center justify-center font-sans-condensed font-bold text-chalk">M</div>
+            <div>
+              <h5 class="font-sans-condensed uppercase tracking-widest text-sm text-chalk">Marcos V.</h5>
+              <span class="font-sans-body text-xs text-chalk/50">Cliente há 2 anos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-classic border-chalk/20 bg-midnight p-8 reveal-element delay-200 hover:border-heritage-red/50 transition-colors">
+          <div class="flex text-heritage-red mb-4">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="font-sans-body text-chalk/80 italic mb-6">"Corto com o MK faz tempo e a evolução deles é absurda. Gabriel entrou pro time e manteve o mesmo padrão alto. Não troco por nenhuma outra."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-chalk/10 flex items-center justify-center font-sans-condensed font-bold text-chalk">T</div>
+            <div>
+              <h5 class="font-sans-condensed uppercase tracking-widest text-sm text-chalk">Thiago S.</h5>
+              <span class="font-sans-body text-xs text-chalk/50">Avaliação do Google</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-classic border-chalk/20 bg-midnight p-8 reveal-element delay-300 hover:border-heritage-red/50 transition-colors">
+          <div class="flex text-heritage-red mb-4">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="font-sans-body text-chalk/80 italic mb-6">"Fiz a barba com toalha quente e foi uma experiência foda. O corte na tesoura do MK tem muita técnica. Estrutura impecável no centro da cidade."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-chalk/10 flex items-center justify-center font-sans-condensed font-bold text-chalk">F</div>
+            <div>
+              <h5 class="font-sans-condensed uppercase tracking-widest text-sm text-chalk">Felipe C.</h5>
+              <span class="font-sans-body text-xs text-chalk/50">Cliente Novo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── [GAL] Galeria ───────────────────────────────────────
+       Grid 2×2 de fotos com overlay escuro no hover.
+       Cada item exibe label do estilo (Fade/Nevou/Barba/Social)
+       e link para o Instagram ao passar o mouse.
+  ────────────────────────────────────────────────────────── -->
+  <section id="galeria" class="py-24 bg-surface border-y-classic border-chalk/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal-element">
+        <div>
+          <h3 class="font-sans-condensed text-4xl uppercase tracking-widest text-chalk mb-2">Trabalhos Recentes</h3>
+          <p class="font-sans-body text-chalk/60">Direto da nossa cadeira para o seu feed.</p>
+        </div>
+        <a href="https://www.instagram.com/barbeariamkebalao/" target="_blank" rel="noopener"
+           class="mt-4 md:mt-0 flex items-center gap-2 border-classic border-chalk px-6 py-2 hover:bg-chalk hover:text-midnight transition-colors font-sans-condensed uppercase tracking-widest text-sm font-bold">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          @barbeariamkebalao
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+        <!-- Foto Gabriel — Fade -->
+        <div class="aspect-square border-classic border-chalk/30 group relative overflow-hidden reveal-element delay-100">
+          <img src="assets/images/barbeiro-gabriel.png" alt="Corte Fade" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight/80 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+          <div class="absolute inset-0 flex flex-col items-center justify-end p-4 text-center">
+            <span class="font-sans-condensed uppercase tracking-widest text-sm text-chalk font-bold drop-shadow-lg">Fade</span>
+          </div>
+          <a href="https://www.instagram.com/barbeariamkebalao/" target="_blank" rel="noopener"
+             class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <svg class="w-8 h-8 text-chalk drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
+
+        <!-- Foto Daniel — Nevou / Colorimetria -->
+        <div class="aspect-square border-classic border-chalk/30 group relative overflow-hidden reveal-element delay-200">
+          <img src="assets/images/barbeiro-daniel.png" alt="Colorimetria Nevou" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight/80 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+          <div class="absolute inset-0 flex flex-col items-center justify-end p-4 text-center">
+            <span class="font-sans-condensed uppercase tracking-widest text-sm text-chalk font-bold drop-shadow-lg">Nevou</span>
+          </div>
+          <a href="https://www.instagram.com/barbeariamkebalao/" target="_blank" rel="noopener"
+             class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <svg class="w-8 h-8 text-chalk drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
+
+        <!-- Foto Ambiente — Barba -->
+        <div class="aspect-square border-classic border-chalk/30 group relative overflow-hidden reveal-element delay-300">
+          <img src="assets/images/ambiente-trabalhando.png" alt="Ambiente da Barbearia" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight/80 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+          <div class="absolute inset-0 flex flex-col items-center justify-end p-4 text-center">
+            <span class="font-sans-condensed uppercase tracking-widest text-sm text-chalk font-bold drop-shadow-lg">Barba</span>
+          </div>
+          <a href="https://www.instagram.com/barbeariamkebalao/" target="_blank" rel="noopener"
+             class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <svg class="w-8 h-8 text-chalk drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
+
+        <!-- Foto MK — Social -->
+        <div class="aspect-square border-classic border-chalk/30 group relative overflow-hidden reveal-element delay-400">
+          <img src="assets/images/barbeiro-maikon.png" alt="Corte Social — MK" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight/80 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+          <div class="absolute inset-0 flex flex-col items-center justify-end p-4 text-center">
+            <span class="font-sans-condensed uppercase tracking-widest text-sm text-chalk font-bold drop-shadow-lg">Social</span>
+          </div>
+          <a href="https://www.instagram.com/barbeariamkebalao/" target="_blank" rel="noopener"
+             class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <svg class="w-8 h-8 text-chalk drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Clube MK & Balão ─────────────────────────────────── -->
+  <section id="clube" class="py-24 bg-midnight border-t-classic border-chalk/20 relative overflow-hidden">
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-heritage-blue/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Header -->
+      <div class="mb-16 reveal-element">
+        <p class="font-sans-condensed text-heritage-red uppercase tracking-[0.3em] text-xs mb-3">Praticidade Pro Seu Mês</p>
+        <h3 class="font-brush text-5xl md:text-6xl text-chalk mb-4">Clube MK & Balão</h3>
+        <div class="h-[2px] w-24 bg-heritage-red mx-auto mb-6"></div>
+        <p class="font-sans-body text-chalk/60 max-w-xl mx-auto text-sm leading-relaxed">
+          Não quer se preocupar com pagamento toda vez que vier cortar? Assine nossos planos e garanta seu visual em dia, com o melhor custo-benefício e prioridade na agenda.
+        </p>
+      </div>
+
+      <!-- Plans grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+
+        <!-- Plano Respeito -->
+        <div class="border-classic border-chalk/20 bg-surface p-8 text-left hover:border-heritage-red hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)] transition-all duration-300 flex flex-col reveal-element delay-100">
+          <div class="mb-6">
+            <h4 class="font-brush text-4xl text-chalk mb-1">Plano Respeito</h4>
+            <p class="font-sans-condensed text-[10px] uppercase tracking-[0.2em] text-chalk/40">O Básico Sempre na Régua.</p>
+          </div>
+          <ul class="space-y-4 mb-8 flex-1">
+            <li class="flex items-center gap-3 font-sans-body text-chalk/70 text-sm">
+              <svg class="w-4 h-4 text-heritage-red/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              2 Cortes no mês
+            </li>
+            <li class="flex items-center gap-3 font-sans-body text-chalk/70 text-sm">
+              <svg class="w-4 h-4 text-heritage-red/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              1 Barba Completa
+            </li>
+            <li class="flex items-center gap-3 font-sans-body text-chalk/70 text-sm">
+              <svg class="w-4 h-4 text-heritage-red/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              1 Sobrancelha
+            </li>
+            <li class="flex items-center gap-3 font-sans-body text-chalk/70 text-sm">
+              <svg class="w-4 h-4 text-heritage-red/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              10% OFF em Produtos
+            </li>
+          </ul>
+          <a href="https://wa.me/5514996598304?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20Plano%20Respeito%20do%20Clube%20MK%20%26%20Bal%C3%A3o." target="_blank" rel="noopener"
+             class="btn-outline w-full text-sm py-3 gap-2 hover:bg-heritage-red hover:border-heritage-red transition-all duration-300">
+            GARANTIR PLANO RESPEITO
+            <svg class="w-4 h-4 ml-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Plano Patrão — destaque premium -->
+        <div class="bg-surface text-left flex flex-col relative overflow-hidden border-classic border-heritage-gold/30 hover:border-heritage-gold hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(0,0,0,0.6),0_0_40px_rgba(212,175,55,0.12)] transition-all duration-300 reveal-element delay-200">
+          <!-- Barber-pole strip mais alto -->
+          <div class="barber-pole-bg h-4 w-full shrink-0"></div>
+          <div class="p-8 flex flex-col flex-1">
+            <!-- Badge -->
+            <div class="absolute top-7 right-7">
+              <span class="flex items-center gap-1 font-sans-condensed text-[9px] uppercase tracking-[0.2em] bg-heritage-red text-chalk px-2.5 py-1 font-bold">
+                <svg class="w-3 h-3 text-heritage-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                Presença Forte
+              </span>
+            </div>
+            <div class="mb-6">
+              <h4 class="font-brush text-4xl text-chalk mb-1">Plano Patrão</h4>
+              <p class="font-sans-condensed text-[10px] uppercase tracking-[0.2em] text-chalk/40">Presença Marcante o Mês Inteiro.</p>
+            </div>
+            <ul class="space-y-4 mb-8 flex-1">
+              <li class="flex items-center gap-3 font-sans-body text-chalk/90 text-sm font-medium">
+                <svg class="w-4 h-4 text-heritage-gold shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                4 Cortes no mês
+              </li>
+              <li class="flex items-center gap-3 font-sans-body text-chalk/90 text-sm font-medium">
+                <svg class="w-4 h-4 text-heritage-gold shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                Barba inclusa nos atendimentos
+              </li>
+              <li class="flex items-center gap-3 font-sans-body text-chalk/90 text-sm font-medium">
+                <svg class="w-4 h-4 text-heritage-gold shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                Sobrancelha Inclusa
+              </li>
+              <li class="flex items-center gap-3 font-sans-body text-chalk/90 text-sm font-medium">
+                <svg class="w-4 h-4 text-heritage-gold shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                Agendamento Prioritário
+              </li>
+              <li class="flex items-center gap-3 font-sans-body text-chalk/90 text-sm font-medium">
+                <svg class="w-4 h-4 text-heritage-gold shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                20% OFF em Produtos
+              </li>
+            </ul>
+            <a href="https://wa.me/5514996598304?text=Ol%C3%A1!%20Quero%20garantir%20o%20Plano%20Patr%C3%A3o%20do%20Clube%20MK%20%26%20Bal%C3%A3o!" target="_blank" rel="noopener"
+               class="btn-primary btn-shimmer-wrap w-full text-sm py-3">
+              GARANTIR PLANO PATRÃO 👑
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom CTAs -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 reveal-element delay-300">
+        <p class="font-sans-condensed uppercase tracking-[0.2em] text-xs text-chalk/30">
+          Dúvidas sobre os planos?
+          <a href="https://wa.me/5514996598304" target="_blank" rel="noopener" class="text-heritage-red hover:text-chalk transition-colors underline ml-1">Chame a gente no Zap</a>
+        </p>
+        <a href="assistente-agendameto.html" class="font-sans-condensed uppercase tracking-widest text-xs text-chalk/30 hover:text-heritage-red transition-colors flex items-center gap-2 group">
+          Já é assinante? Agende com prioridade
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── [LOC] Localização ───────────────────────────────────
+       Layout 2 cols (lg): esquerda = endereço + horários + CTA;
+       direita = placeholder de mapa com grid pattern e link GPS.
+       O mapa real pode ser substituído por um <iframe> do Google Maps
+       sem quebrar o layout (mesmo container flex/center).
+  ────────────────────────────────────────────────────────── -->
+  <section id="localizacao" class="py-24 bg-midnight relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+        <div class="reveal-element">
+          <h3 class="font-sans-condensed text-4xl uppercase tracking-widest text-chalk mb-8">Nossa Base</h3>
+
+          <div class="space-y-8">
+            <div class="flex items-start gap-4">
+              <div class="mt-1 border-classic border-chalk p-2 bg-heritage-red shrink-0">
+                <svg class="w-6 h-6 text-chalk" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" d="M12 21s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 7.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h4 class="font-sans-condensed text-xl uppercase tracking-widest text-chalk mb-1">Endereço</h4>
+                <p class="font-sans-body text-chalk/70">Praça Ataliba Leonel, 200 – Centro<br>Piraju, SP</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="mt-1 border-classic border-chalk p-2 bg-surface shrink-0">
+                <svg class="w-6 h-6 text-chalk" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <h4 class="font-sans-condensed text-xl uppercase tracking-widest text-chalk mb-1">Horário de Funcionamento</h4>
+                <p class="font-sans-body text-chalk/70">Segunda a Sábado<br>09h às 20h</p>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openModal()" class="btn-primary mt-10 px-8 py-3 text-lg w-full md:w-auto">
+            Marcar Horário
+          </button>
+        </div>
+
+        <div class="relative w-full aspect-video lg:aspect-square border-classic border-chalk bg-[#111] reveal-element delay-200 overflow-hidden flex flex-col items-center justify-center p-6 text-center"
+             style="background-image: linear-gradient(rgba(244,244,242,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(244,244,242,0.05) 1px, transparent 1px); background-size: 20px 20px;">
+          <svg class="w-16 h-16 text-heritage-red mb-4 animate-bounce z-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <h4 class="font-sans-condensed text-2xl uppercase tracking-widest text-chalk mb-2 z-10">Praça Ataliba Leonel, 200</h4>
+          <p class="font-sans-body text-chalk/60 mb-6 z-10">Centro, Piraju - SP</p>
+          <a href="https://maps.google.com/?q=Praça+Ataliba+Leonel,+200+-+Centro,+Piraju" target="_blank" rel="noopener"
+             class="btn-outline px-6 py-2 text-sm z-10">
+            Abrir no GPS
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── [INT] Antes & Depois — Slider Interativo ─────────────
+       Arrastar a máquina da esquerda para a direita revela o corte.
+       Imagens: assets/images/antes.jpg e assets/images/depois.jpg
+       Máquina:  assets/images/maquina.png
+  ────────────────────────────────────────────────────────── -->
+  <section id="interativo" class="py-20 bg-midnight">
+    <div class="max-w-5xl mx-auto px-4">
+
+      <div class="text-center mb-10 reveal-element">
+        <p class="font-sans-condensed text-heritage-red uppercase tracking-[0.3em] text-xs mb-3">Experimente</p>
+        <h2 class="font-brush text-4xl md:text-5xl text-chalk leading-tight">Antes <span class="text-heritage-red">&</span> Depois</h2>
+        <p class="font-sans-body text-chalk/50 mt-4 text-sm">Arraste a máquina e veja a transformação</p>
+      </div>
+
+      <!-- Wrapper principal do slider -->
+      <div class="ba-wrapper reveal-element delay-200" id="ba-wrapper">
+
+        <!-- Camada DEPOIS (fundo completo) -->
+        <div class="ba-after">
+          <img src="assets/images/depois.jpg" alt="Depois do corte" draggable="false">
+        </div>
+
+        <!-- Camada ANTES (clipada pela posição do handle) -->
+        <div class="ba-before" id="ba-before">
+          <img src="assets/images/antes.jpg" alt="Antes do corte" draggable="false">
+        </div>
+
+        <!-- Labels -->
+        <span class="ba-label ba-label-left">Antes</span>
+        <span class="ba-label ba-label-right">Depois</span>
+
+        <!-- Handle com a máquina -->
+        <div class="ba-handle" id="ba-handle">
+          <div class="ba-handle-line"></div>
+          <div class="ba-clipper-wrap">
+            <img
+              src="assets/images/maquina.png"
+              id="ba-clipper"
+              class="ba-clipper-img"
+              alt="Máquina de corte"
+              draggable="false">
+          </div>
+        </div>
+
+      </div>
+
+      <p class="text-center font-sans-condensed text-chalk/25 uppercase tracking-widest text-[10px] mt-5">
+        Clique e arraste para revelar o corte ✂
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ── [FAQ] Dúvidas Frequentes ────────────────────────────
+       Accordion exclusivo: abrir um item fecha todos os outros.
+       Lógica em main.js → seletor .faq-btn / .faq-answer / .faq-icon.
+       Animação de max-height em components.css (.faq-answer.active).
+  ────────────────────────────────────────────────────────── -->
+  <section id="faq" class="py-24 bg-surface border-t-classic border-chalk/20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal-element">
+        <h3 class="font-sans-condensed text-4xl uppercase tracking-widest text-chalk mb-4">Dúvidas Frequentes</h3>
+        <div class="h-[2px] w-24 bg-heritage-red mx-auto"></div>
+      </div>
+
+      <div class="space-y-4 reveal-element delay-200">
+        <div class="border-classic border-chalk/20 bg-midnight overflow-hidden">
+          <button class="faq-btn w-full px-6 py-4 flex justify-between items-center text-left focus:outline-none hover:bg-chalk/5 transition-colors">
+            <span class="font-sans-condensed uppercase tracking-widest text-chalk font-bold">Preciso agendar horário ou posso chegar e cortar?</span>
+            <svg class="faq-icon w-5 h-5 text-heritage-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 bg-midnight">
+            <p class="font-sans-body text-chalk/70 pb-4 text-sm">Nós atendemos preferencialmente com horário marcado para garantir que você não espere e tenha nosso tempo total dedicado. Porém, se houver um encaixe disponível na hora, será um prazer atender.</p>
+          </div>
+        </div>
+
+        <div class="border-classic border-chalk/20 bg-midnight overflow-hidden">
+          <button class="faq-btn w-full px-6 py-4 flex justify-between items-center text-left focus:outline-none hover:bg-chalk/5 transition-colors">
+            <span class="font-sans-condensed uppercase tracking-widest text-chalk font-bold">Quais formas de pagamento vocês aceitam?</span>
+            <svg class="faq-icon w-5 h-5 text-heritage-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 bg-midnight">
+            <p class="font-sans-body text-chalk/70 pb-4 text-sm">Aceitamos PIX, cartões de crédito/débito (todas as principais bandeiras) e dinheiro.</p>
+          </div>
+        </div>
+
+        <div class="border-classic border-chalk/20 bg-midnight overflow-hidden">
+          <button class="faq-btn w-full px-6 py-4 flex justify-between items-center text-left focus:outline-none hover:bg-chalk/5 transition-colors">
+            <span class="font-sans-condensed uppercase tracking-widest text-chalk font-bold">Vocês cortam cabelo infantil?</span>
+            <svg class="faq-icon w-5 h-5 text-heritage-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 bg-midnight">
+            <p class="font-sans-body text-chalk/70 pb-4 text-sm">Sim! Temos paciência e técnica para atender as crianças, garantindo um corte estiloso no mesmo padrão MK e Balão.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── [BARBER] Área do Barbeiro — acesso discreto ao hub interno
+       Visível apenas para quem sabe que existe. Barbeiros clicam no
+       próprio nome → sessionStorage gravado → redireciona para hub.html
+  ────────────────────────────────────────────────────────── -->
+  <div id="area-barbeiro" class="bg-[#050505] border-t border-chalk/5 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-3">
+      <p class="font-sans-condensed text-[9px] uppercase tracking-[0.35em] text-chalk/15">Área do Barbeiro</p>
+      <div class="flex gap-3">
+        <button onclick="entrarComoMK()"
+          class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/25 hover:text-heritage-red border border-chalk/8 hover:border-heritage-red/40 px-4 py-1.5 transition-colors">
+          MK
+        </button>
+        <button onclick="entrarComoGabriel()"
+          class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/25 hover:text-heritage-red border border-chalk/8 hover:border-heritage-red/40 px-4 py-1.5 transition-colors">
+          Gabriel
+        </button>
+        <button onclick="entrarComoDaniel()"
+          class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/25 hover:text-heritage-red border border-chalk/8 hover:border-heritage-red/40 px-4 py-1.5 transition-colors">
+          Daniel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── [FOOT] Footer ───────────────────────────────────────
+       Logo escudo (logoescudo.jpg) + links de navegação + Instagram.
+       Linha inferior: copyright + crédito de criação.
+  ────────────────────────────────────────────────────────── -->
+  <footer class="bg-[#050505] border-t-classic border-chalk pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-8 text-center md:text-left">
+        <div>
+          <img src="assets/images/logo-escudo.jpg" alt="MK e BALÃO Barbearia" class="h-20 w-auto object-contain mx-auto md:mx-0">
+        </div>
+        <div class="flex gap-6 font-sans-condensed uppercase tracking-widest text-sm">
+          <a href="#servicos"    class="text-chalk/70 hover:text-heritage-red transition-colors">Serviços</a>
+          <a href="#sobre"       class="text-chalk/70 hover:text-heritage-red transition-colors">Sobre</a>
+          <a href="#clube"       class="text-chalk/70 hover:text-heritage-red transition-colors">Clube</a>
+          <a href="#galeria"     class="text-chalk/70 hover:text-heritage-red transition-colors">Galeria</a>
+        </div>
+        <a href="https://www.instagram.com/barbeariamkebalao/" target="_blank" rel="noopener"
+           class="h-12 w-12 border-classic border-chalk/30 flex items-center justify-center text-chalk hover:border-heritage-red hover:text-heritage-red transition-colors rounded-full">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+      </div>
+      <div class="border-t-classic border-chalk/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs font-sans-condensed uppercase tracking-widest text-chalk/40">
+        <p>&copy; 2024 MK e BALÃO Barbearia. Todos os direitos reservados.</p>
+        <p class="mt-2 md:mt-0">Criado pelo Diretor de Arte IA</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── [WAP] WhatsApp FAB ──────────────────────────────────
+       Botão flutuante fixed bottom-right com anel de ping animado.
+       Tooltip aparece no hover do container pai.
+       Estilos em components.css (.whatsapp-fab / .whatsapp-fab-btn).
+  ────────────────────────────────────────────────────────── -->
+  <div class="whatsapp-fab group">
+    <div class="whatsapp-fab-pulse"></div>
+    <button onclick="openModal()" class="whatsapp-fab-btn" aria-label="Agendar pelo WhatsApp">
+      <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </button>
+    <span class="whatsapp-fab-tooltip">Agendar no Zap</span>
+  </div>
+
+  <!-- ── [MODAL] Modal de Agendamento Rápido ─────────────────
+       Formulário express para capturar contato + serviço.
+       NÃO é o assistente completo de 5 etapas (agendamento.html).
+       Controle: openModal() / closeModal() / submitForm() em main.js.
+       Animação: display:flex → .open (opacity + scale) via components.css.
+       #success-msg: overlay de confirmação exibido após submit.
+  ────────────────────────────────────────────────────────── -->
+  <div id="booking-modal" class="modal-overlay" style="display:none;">
+    <div id="modal-content" class="modal-content">
+      <div class="border-b-classic border-chalk p-6 flex justify-between items-center bg-surface">
+        <h3 class="font-sans-condensed text-2xl uppercase tracking-widest text-chalk">Agendar Horário</h3>
+        <button onclick="closeModal()" class="text-chalk hover:text-heritage-red transition-colors">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form class="p-6 space-y-5" onsubmit="submitForm(event)">
+        <div>
+          <label class="mk-label">Seu Nome</label>
+          <input type="text" required class="mk-input">
+        </div>
+        <div>
+          <label class="mk-label">WhatsApp</label>
+          <input type="tel" required placeholder="(  ) _____-____" class="mk-input">
+        </div>
+        <div>
+          <label class="mk-label">Serviço Principal</label>
+          <select class="mk-input" style="background-color: #141414; cursor: pointer;">
+            <option>Corte Fade</option>
+            <option>Corte Social</option>
+            <option>Corte na Tesoura</option>
+            <option>Barba</option>
+            <option>Sobrancelha</option>
+            <option>Colorimetria (Nevou, Luzes)</option>
+          </select>
+        </div>
+        <div class="pt-4">
+          <button type="submit" class="btn-primary w-full p-4 text-lg">
+            Confirmar Pelo WhatsApp
+          </button>
+        </div>
+      </form>
+
+      <div class="h-2 w-full barber-pole-bg absolute bottom-0"></div>
+
+      <div id="success-msg" class="absolute inset-0 bg-midnight flex flex-col items-center justify-center p-6 text-center hidden">
+        <svg class="w-16 h-16 text-heritage-red mb-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="square" d="M5 13l4 4L19 7"/></svg>
+        <h4 class="font-sans-condensed text-2xl uppercase tracking-widest text-chalk mb-2">Tudo Certo!</h4>
+        <p class="font-sans-body text-chalk/70 mb-6">Em um cenário real, você seria redirecionado para o WhatsApp da barbearia agora.</p>
+        <button onclick="closeModal()" class="btn-outline px-6 py-2 text-sm">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── [JS] Scripts ────────────────────────────────────────
+       Carregado no final do body (DOM já existe quando executa).
+       main.js expõe openModal / closeModal / submitForm globalmente
+       para compatibilidade com atributos onclick inline no HTML.
+  ────────────────────────────────────────────────────────── -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+</html>

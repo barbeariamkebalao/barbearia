@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK e BALÃO | Assistente Maikon (MK)</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#0A0A0A', chalk: '#F4F4F2', surface: '#141414',
+                        heritage: { red: '#D32B2F', blue: '#1E4371', gold: '#D4AF37' }
+                    },
+                    fontFamily: {
+                        'brush':          ['"Permanent Marker"', 'cursive'],
+                        'sans-condensed': ['"Oswald"', 'sans-serif'],
+                        'sans-body':      ['"Inter"', 'sans-serif'],
+                    },
+                    borderWidth: { 'classic': '2px' },
+                    animation: { 'pole-slide': 'slide 2s linear infinite' },
+                    keyframes: {
+                        slide: { '0%': { backgroundPosition: '0 0' }, '100%': { backgroundPosition: '0 100px' } }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+</head>
+
+<body class="font-sans-body antialiased bg-midnight text-chalk flex flex-col h-screen overflow-hidden selection:bg-heritage-red selection:text-chalk">
+
+    <div class="texture-overlay"></div>
+
+    <!-- ── [HEADER] ─── -->
+    <header class="flex-shrink-0 z-40 bg-midnight/95 border-b-classic border-chalk/20 backdrop-blur-md">
+        <div class="max-w-2xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+
+            <!-- Logo / Reset -->
+            <button onclick="resetChat()" class="flex items-center gap-2.5 text-left" title="Recomeçar">
+                <img src="assets/images/logo-semfundo.png" alt="MK e BALÃO Barbearia" class="h-9 w-auto object-contain">
+                <div class="hidden sm:flex flex-col gap-0.5">
+                    <span class="font-sans-condensed text-[9px] uppercase tracking-[0.25em] text-heritage-red">Agendamento com MK</span>
+                    <span class="font-sans-condensed text-[8px] uppercase tracking-[0.2em] text-chalk/25">Mestre Visagista</span>
+                </div>
+            </button>
+
+            <!-- Ações -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button onclick="toggleSound()" id="btn-sound"
+                    class="w-8 h-8 border-classic border-chalk/30 bg-surface text-base hover:border-chalk transition-all flex items-center justify-center"
+                    title="Alternar som">🔇</button>
+
+                <button onclick="toggleHistory()"
+                    class="flex items-center gap-1.5 border-classic border-chalk/30 bg-surface px-3 h-8 text-xs font-sans-condensed uppercase tracking-widest text-chalk hover:border-chalk transition-all">
+                    <svg class="w-3.5 h-3.5 text-heritage-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Histórico</span>
+                    <span id="badge-count" class="bg-heritage-red text-chalk text-[9px] px-1.5 font-bold hidden">0</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="h-1 barber-pole-bg animate-pole-slide"></div>
+    </header>
+
+    <!-- ── [PROGRESS] ──────────────────────────────────────────── -->
+    <div class="flex-shrink-0 bg-surface border-b border-chalk/10">
+        <div id="progress-bar" class="max-w-2xl mx-auto px-4 py-2.5 flex items-center">
+        </div>
+    </div>
+
+    <!-- ── [CHAT] ────────────────────────────────────────────── -->
+    <div class="flex-grow flex flex-col min-h-0 max-w-2xl w-full mx-auto w-full">
+
+        <div id="chat-window" class="flex-grow overflow-y-auto px-4 py-5 flex flex-col gap-3">
+        </div>
+
+        <div id="typing-indicator" class="hidden px-4 py-1.5">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-surface border border-chalk/15 rounded-full flex items-center justify-center text-[11px] flex-shrink-0">✂️</div>
+                <div class="flex items-center">
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-shrink-0 border-t border-chalk/10 bg-midnight/97 px-4 pt-3 pb-5 backdrop-blur-sm">
+            <div id="action-buttons" class="flex flex-col gap-2">
+            </div>
+        </div>
+    </div>
+
+    <!-- ── [MODAL] Histórico ─────────────────────────────────── -->
+    <div id="history-modal" class="fixed inset-0 z-50 hidden bg-midnight/92 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-surface border-classic border-chalk max-w-lg w-full p-6 shadow-[8px_8px_0_rgba(211,43,47,0.25)]">
+            <div class="flex justify-between items-center border-b border-chalk/20 pb-4 mb-4">
+                <h3 class="font-sans-condensed text-xl uppercase tracking-wider font-bold">Meus Agendamentos</h3>
+                <button onclick="toggleHistory()" class="text-chalk/60 hover:text-heritage-red text-2xl font-bold leading-none">&times;</button>
+            </div>
+            <div id="history-list" class="space-y-3 max-h-72 overflow-y-auto"></div>
+            <button onclick="toggleHistory()" class="w-full mt-5 border-classic border-chalk/30 bg-midnight py-2.5 font-sans-condensed uppercase tracking-widest text-xs hover:bg-chalk hover:text-midnight transition-colors font-bold">
+                Fechar
+            </button>
+        </div>
+    </div>
+
+    <!-- ── [TOAST] ───────────────────────────────────────────── -->
+    <div id="toast" class="toast"></div>
+
+    <script>window.BARBER_PRESET = 'maikon';</script>
+    <script src="assets/js/booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK e BALÃO | Acesso Interno</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#0A0A0A', chalk: '#F4F4F2', surface: '#141414',
+                        heritage: { red: '#D32B2F', blue: '#1E4371', gold: '#D4AF37' }
+                    },
+                    fontFamily: {
+                        'brush':          ['"Permanent Marker"', 'cursive'],
+                        'sans-condensed': ['"Oswald"', 'sans-serif'],
+                        'sans-body':      ['"Inter"', 'sans-serif'],
+                    },
+                    borderWidth: { 'classic': '2px' }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+
+    <style>
+        body { background-color: #0A0A0A; }
+        .texture-overlay {
+            position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+        .shake { animation: shake 0.35s ease; }
+        @keyframes shake {
+            0%,100% { transform: translateX(0); }
+            20%      { transform: translateX(-6px); }
+            40%      { transform: translateX(6px); }
+            60%      { transform: translateX(-4px); }
+            80%      { transform: translateX(4px); }
+        }
+    </style>
+</head>
+
+<body class="font-sans-body antialiased text-chalk min-h-screen flex flex-col items-center justify-center px-4 selection:bg-heritage-red selection:text-chalk">
+
+    <div class="texture-overlay"></div>
+
+    <!-- Card de login -->
+    <div class="relative z-10 w-full max-w-sm">
+
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <img src="assets/images/logo-semfundo.png" alt="MK e BALÃO" class="h-16 w-auto object-contain mx-auto mb-3">
+            <p class="font-sans-condensed text-[10px] uppercase tracking-[0.3em] text-heritage-red">Acesso Interno</p>
+        </div>
+
+        <!-- Form -->
+        <div class="bg-surface border-classic border-chalk/20 p-8 shadow-[8px_8px_0_rgba(211,43,47,0.15)]">
+
+            <h1 class="font-sans-condensed text-xl uppercase tracking-widest text-chalk font-bold mb-6 border-b border-chalk/10 pb-4">
+                Entrar no Portal
+            </h1>
+
+            <form id="login-form" class="space-y-4" onsubmit="handleLogin(event)">
+                <div>
+                    <label class="mk-label">Login</label>
+                    <input
+                        type="text"
+                        id="input-login"
+                        class="mk-input"
+                        placeholder="Seu nome"
+                        autocomplete="username"
+                        autofocus>
+                </div>
+
+                <div>
+                    <label class="mk-label">Senha</label>
+                    <div class="relative">
+                        <input
+                            type="password"
+                            id="input-senha"
+                            class="mk-input pr-10"
+                            placeholder="••••••••••••••"
+                            autocomplete="current-password">
+                        <button
+                            type="button"
+                            onclick="toggleSenha()"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-chalk/40 hover:text-chalk transition-colors text-xs font-sans-condensed uppercase tracking-wider">
+                            ver
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Erro -->
+                <div id="erro" class="hidden text-heritage-red font-sans-condensed text-xs uppercase tracking-wider py-2 text-center border border-heritage-red/30 bg-heritage-red/5">
+                    Login ou senha incorretos.
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full border-classic border-chalk bg-heritage-red text-chalk font-sans-condensed uppercase tracking-widest py-3 font-bold hover:bg-chalk hover:text-midnight transition-all duration-200 mt-2">
+                    Entrar
+                </button>
+            </form>
+        </div>
+
+        <!-- Rodapé -->
+        <p class="text-center font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/20 mt-6">
+            MK e BALÃO Barbearia — Uso interno
+        </p>
+    </div>
+
+    <script>
+    (function () {
+      'use strict';
+
+      // Credenciais fixas — acesso interno
+      // Chave do login → chave interna usada pelo sistema (BARBERS object)
+      const CREDENTIALS = { mk: 'maikon', gabriel: 'gabriel', daniel: 'balao' };
+      const PASSWORD = 'barbearia';
+
+      // Redireciona se já estiver logado
+      if (sessionStorage.getItem('mk_portal_user')) {
+        window.location.href = 'hub.html';
+      }
+
+      function handleLogin(e) {
+        e.preventDefault();
+        const login = (document.getElementById('input-login').value || '').trim().toLowerCase();
+        const senha = (document.getElementById('input-senha').value || '').trim();
+        const erro  = document.getElementById('erro');
+        const form  = document.getElementById('login-form');
+
+        if (CREDENTIALS[login] && senha === PASSWORD) {
+          sessionStorage.setItem('mk_portal_user', CREDENTIALS[login]);
+          window.location.href = 'hub.html';
+        } else {
+          erro.classList.remove('hidden');
+          form.classList.add('shake');
+          document.getElementById('input-senha').value = '';
+          form.addEventListener('animationend', () => form.classList.remove('shake'), { once: true });
+          setTimeout(() => erro.classList.add('hidden'), 3500);
+        }
+      }
+
+      function toggleSenha() {
+        const inp = document.getElementById('input-senha');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      }
+
+      window.handleLogin  = handleLogin;
+      window.toggleSenha  = toggleSenha;
+    })();
+    </script>
+</body>
+</html>

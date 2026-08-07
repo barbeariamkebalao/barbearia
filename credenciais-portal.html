@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK e BALÃO | Credenciais de Acesso</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #fff;
+            color: #111;
+            padding: 48px 40px;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .header {
+            border-bottom: 3px solid #D32B2F;
+            padding-bottom: 20px;
+            margin-bottom: 32px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #D32B2F;
+            color: #fff;
+            font-size: 9px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            padding: 3px 10px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        h1 span { color: #D32B2F; }
+
+        .subtitle {
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .section-title {
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 16px;
+        }
+
+        .user-card {
+            border: 1.5px solid #ddd;
+            padding: 20px 24px;
+            margin-bottom: 14px;
+            position: relative;
+        }
+
+        .user-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #D32B2F;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 14px;
+        }
+
+        .field-row {
+            display: flex;
+            gap: 48px;
+            margin-bottom: 8px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .field label {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #999;
+        }
+
+        .field value {
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            font-weight: bold;
+            color: #111;
+            letter-spacing: 0.05em;
+        }
+
+        .url-section {
+            margin-top: 32px;
+            padding: 16px 20px;
+            background: #f5f5f5;
+            border-left: 4px solid #1E4371;
+        }
+
+        .url-section label {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #888;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .url-section .url {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #1E4371;
+            font-weight: bold;
+        }
+
+        .notice {
+            margin-top: 32px;
+            border: 1.5px dashed #D32B2F;
+            padding: 14px 18px;
+        }
+
+        .notice p {
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            color: #D32B2F;
+            line-height: 1.7;
+            letter-spacing: 0.02em;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid #ddd;
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #bbb;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media print {
+            body { padding: 32px 28px; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="badge">Documento Interno — Uso Restrito</div>
+        <h1>MK e <span>BALÃO</span> Barbearia</h1>
+        <p class="subtitle">Credenciais de Acesso — Portal Social Media</p>
+    </div>
+
+    <p class="section-title">Usuários Cadastrados</p>
+
+    <div class="user-card">
+        <div class="user-name">Maikon (MK)</div>
+        <div class="field-row">
+            <div class="field">
+                <label>Login</label>
+                <value>mk</value>
+            </div>
+            <div class="field">
+                <label>Senha</label>
+                <value>barbearia</value>
+            </div>
+        </div>
+    </div>
+
+    <div class="user-card">
+        <div class="user-name">Gabriel</div>
+        <div class="field-row">
+            <div class="field">
+                <label>Login</label>
+                <value>gabriel</value>
+            </div>
+            <div class="field">
+                <label>Senha</label>
+                <value>barbearia</value>
+            </div>
+        </div>
+    </div>
+
+    <div class="user-card">
+        <div class="user-name">Daniel (Balão)</div>
+        <div class="field-row">
+            <div class="field">
+                <label>Login</label>
+                <value>daniel</value>
+            </div>
+            <div class="field">
+                <label>Senha</label>
+                <value>barbearia</value>
+            </div>
+        </div>
+    </div>
+
+    <div class="url-section">
+        <label>Endereço de acesso</label>
+        <span class="url">login.html → portal-socia-media.html</span>
+    </div>
+
+    <div class="notice">
+        <p>
+            &#9632; Não compartilhe este documento com clientes.<br>
+            &#9632; A senha é a mesma para todos os usuários.<br>
+            &#9632; A sessão é encerrada ao fechar o navegador.<br>
+            &#9632; Para sair manualmente, clique em "Sair" no portal.
+        </p>
+    </div>
+
+    <div class="footer">
+        <span>MK e BALÃO Barbearia — Piraju, SP</span>
+        <span>Documento interno</span>
+    </div>
+
+</body>
+</html>

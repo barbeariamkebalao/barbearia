@@ -1,0 +1,1661 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manual de Marca | MK e BALÃO Barbearia</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;600;700&family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              midnight: "#0A0A0A",
+              chalk: "#F4F4F2",
+              surface: "#141414",
+              heritage: { red: "#D32B2F", blue: "#1E4371", gold: "#D4AF37" },
+            },
+            fontFamily: {
+              brush: ['"Permanent Marker"', "cursive"],
+              "sans-condensed": ['"Oswald"', "sans-serif"],
+              "sans-body": ['"Inter"', "sans-serif"],
+            },
+            borderWidth: { classic: "2px" },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+
+    <style>
+      /* Swatch de cor */
+      .color-swatch {
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        position: relative;
+      }
+      .color-swatch:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      }
+      .color-swatch:active {
+        transform: scale(0.96);
+      }
+      .copied-badge {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(10, 10, 10, 0.7);
+        font-family: "Oswald", sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #f4f4f2;
+        opacity: 0;
+        transition: opacity 0.2s;
+        pointer-events: none;
+      }
+      .color-swatch.flashing .copied-badge {
+        opacity: 1;
+      }
+
+      /* Credenciais */
+      .cred-value {
+        transition: filter 0.25s;
+        filter: blur(5px);
+      }
+      .cred-value.visible {
+        filter: none;
+      }
+
+      /* Checklist */
+      .check-item {
+        transition:
+          opacity 0.3s,
+          transform 0.3s;
+      }
+      .check-item:hover .check-circle {
+        border-color: #d32b2f;
+      }
+
+      /* Seção âncora scroll */
+      .nav-pill {
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .nav-pill.active {
+        background: #d32b2f;
+        color: #f4f4f2;
+      }
+
+      /* Toast */
+      #mm-toast {
+        position: fixed;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #f4f4f2;
+        color: #0a0a0a;
+        padding: 10px 22px;
+        font-family: "Oswald", sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        z-index: 999;
+        border: 2px solid #0a0a0a;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      #mm-toast.show {
+        opacity: 1;
+      }
+    </style>
+  </head>
+
+  <body
+    class="font-sans-body antialiased bg-midnight text-chalk selection:bg-heritage-red selection:text-chalk"
+  >
+    <div class="texture-overlay"></div>
+
+    <!-- ── HEADER ────────────────────────────────────────────── -->
+    <header
+      class="sticky top-0 z-40 bg-midnight/95 backdrop-blur-md border-b border-chalk/10"
+    >
+      <div
+        class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-3">
+          <img
+            src="assets/images/logo-semfundo.png"
+            alt="MK e BALÃO"
+            class="h-8 w-auto object-contain"
+          />
+          <span
+            class="font-sans-condensed text-[9px] uppercase tracking-[0.3em] text-heritage-red hidden sm:block"
+            >Manual de Marca</span
+          >
+        </div>
+
+        <!-- Navegação rápida -->
+        <nav
+          class="hidden md:flex items-center gap-1 text-[10px] font-sans-condensed uppercase tracking-widest"
+        >
+          <a
+            href="#logos"
+            class="nav-pill px-3 py-1.5 text-chalk/50 hover:text-chalk transition-colors rounded-sm"
+            >Logos</a
+          >
+          <a
+            href="#cores"
+            class="nav-pill px-3 py-1.5 text-chalk/50 hover:text-chalk transition-colors rounded-sm"
+            >Cores</a
+          >
+          <a
+            href="#tipog"
+            class="nav-pill px-3 py-1.5 text-chalk/50 hover:text-chalk transition-colors rounded-sm"
+            >Tipografia</a
+          >
+          <a
+            href="#servicos"
+            class="nav-pill px-3 py-1.5 text-chalk/50 hover:text-chalk transition-colors rounded-sm"
+            >Serviços</a
+          >
+          <a
+            href="#animacoes"
+            class="nav-pill px-3 py-1.5 text-chalk/50 hover:text-chalk transition-colors rounded-sm"
+            >Animações</a
+          >
+          <a
+            href="#acesso"
+            class="nav-pill px-3 py-1.5 text-chalk/50 hover:text-chalk transition-colors rounded-sm"
+            >Acesso</a
+          >
+        </nav>
+
+        <a
+          href="portal-socia-media.html"
+          class="flex items-center gap-1.5 font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/40 hover:text-chalk transition-colors flex-shrink-0"
+        >
+          <svg
+            class="w-3.5 h-3.5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="square"
+              stroke-width="2"
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"
+            />
+          </svg>
+          Portal
+        </a>
+      </div>
+      <div class="h-0.5 barber-pole-bg"></div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-5 py-14 space-y-24">
+      <!-- ── HERO ───────────────────────────────────────────── -->
+      <div class="text-center pb-14 border-b border-chalk/8">
+        <p
+          class="font-sans-condensed text-heritage-red uppercase tracking-[0.4em] text-[10px] mb-5"
+        >
+          Identidade Visual Oficial
+        </p>
+        <h1
+          class="font-brush text-5xl md:text-7xl text-chalk leading-none mb-5"
+        >
+          MK e BALÃO
+        </h1>
+        <p
+          class="font-sans-condensed uppercase tracking-[0.25em] text-chalk/40 text-xs"
+        >
+          Barbearia — Piraju, SP — Manual de Marca v1.0
+        </p>
+      </div>
+
+      <!-- ── 1. LOGOTIPOS ───────────────────────────────────── -->
+      <section id="logos" class="scroll-mt-20">
+        <div class="flex items-center gap-4 mb-10">
+          <span
+            class="font-sans-condensed text-[10px] uppercase tracking-[0.3em] text-heritage-red"
+            >01</span
+          >
+          <h2
+            class="font-sans-condensed text-2xl uppercase tracking-widest font-bold"
+          >
+            Logotipos
+          </h2>
+          <div class="flex-1 h-px bg-chalk/10"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-surface border border-chalk/15 group flex flex-col">
+            <div
+              class="flex-1 flex items-center justify-center p-10 min-h-[160px]"
+            >
+              <img
+                src="assets/images/logo-semfundo.png"
+                alt="Logo sem fundo"
+                class="max-h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div
+              class="border-t border-chalk/10 p-4 flex items-center justify-between"
+            >
+              <div>
+                <p
+                  class="font-sans-condensed text-xs font-bold uppercase tracking-wider"
+                >
+                  Versão Principal
+                </p>
+                <p
+                  class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest mt-0.5"
+                >
+                  PNG transparente
+                </p>
+              </div>
+              <a
+                href="assets/images/logo-semfundo.png"
+                download
+                class="border border-chalk/20 hover:border-heritage-red hover:text-heritage-red p-2.5 transition-all text-chalk/50"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="square"
+                    stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-chalk/15 group flex flex-col">
+            <div
+              class="flex-1 flex items-center justify-center p-10 min-h-[160px]"
+            >
+              <img
+                src="assets/images/logo-escudo.jpg"
+                alt="Logo escudo"
+                class="max-h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div
+              class="border-t border-chalk/10 p-4 flex items-center justify-between"
+            >
+              <div>
+                <p
+                  class="font-sans-condensed text-xs font-bold uppercase tracking-wider"
+                >
+                  Versão Escudo
+                </p>
+                <p
+                  class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest mt-0.5"
+                >
+                  JPG • uso em impressos
+                </p>
+              </div>
+              <a
+                href="assets/images/logo-escudo.jpg"
+                download
+                class="border border-chalk/20 hover:border-heritage-red hover:text-heritage-red p-2.5 transition-all text-chalk/50"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="square"
+                    stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-chalk/15 group flex flex-col">
+            <div
+              class="flex-1 flex items-center justify-center p-10 min-h-[160px]"
+            >
+              <img
+                src="assets/images/logo-fundo-preto.jpg"
+                alt="Logo fundo preto"
+                class="max-h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div
+              class="border-t border-chalk/10 p-4 flex items-center justify-between"
+            >
+              <div>
+                <p
+                  class="font-sans-condensed text-xs font-bold uppercase tracking-wider"
+                >
+                  Fundo Escuro
+                </p>
+                <p
+                  class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest mt-0.5"
+                >
+                  JPG • fundo preto
+                </p>
+              </div>
+              <a
+                href="assets/images/logo-fundo-preto.jpg"
+                download
+                class="border border-chalk/20 hover:border-heritage-red hover:text-heritage-red p-2.5 transition-all text-chalk/50"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="square"
+                    stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 2. PALETA DE CORES ─────────────────────────────── -->
+      <section id="cores" class="scroll-mt-20">
+        <div class="flex items-center gap-4 mb-3">
+          <span
+            class="font-sans-condensed text-[10px] uppercase tracking-[0.3em] text-heritage-red"
+            >02</span
+          >
+          <h2
+            class="font-sans-condensed text-2xl uppercase tracking-widest font-bold"
+          >
+            Paleta de Cores
+          </h2>
+          <div class="flex-1 h-px bg-chalk/10"></div>
+        </div>
+        <p
+          class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/30 mb-10"
+        >
+          Clique para copiar o código HEX
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div
+            class="color-swatch"
+            data-hex="#0A0A0A"
+            onclick="copyColor(this)"
+          >
+            <div class="h-32 bg-[#0A0A0A] border border-chalk/20"></div>
+            <div class="copied-badge">Copiado!</div>
+            <div class="bg-surface border border-t-0 border-chalk/15 px-4 py-3">
+              <p
+                class="font-sans-condensed text-sm font-bold uppercase tracking-wider"
+              >
+                Midnight
+              </p>
+              <p
+                class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest mt-0.5"
+              >
+                #0A0A0A — Fundo principal
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="color-swatch"
+            data-hex="#141414"
+            onclick="copyColor(this)"
+          >
+            <div class="h-32 bg-[#141414] border border-chalk/20"></div>
+            <div class="copied-badge">Copiado!</div>
+            <div class="bg-surface border border-t-0 border-chalk/15 px-4 py-3">
+              <p
+                class="font-sans-condensed text-sm font-bold uppercase tracking-wider"
+              >
+                Surface
+              </p>
+              <p
+                class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest mt-0.5"
+              >
+                #141414 — Cards, inputs
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="color-swatch"
+            data-hex="#F4F4F2"
+            onclick="copyColor(this)"
+          >
+            <div class="h-32 bg-[#F4F4F2] border border-chalk/20"></div>
+            <div class="copied-badge text-midnight">Copiado!</div>
+            <div class="bg-surface border border-t-0 border-chalk/15 px-4 py-3">
+              <p
+                class="font-sans-condensed text-sm font-bold uppercase tracking-wider"
+              >
+                Chalk
+              </p>
+              <p
+                class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest mt-0.5"
+              >
+                #F4F4F2 — Texto, bordas
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="color-swatch"
+            data-hex="#D32B2F"
+            onclick="copyColor(this)"
+          >
+            <div class="h-32 bg-[#D32B2F]"></div>
+            <div class="copied-badge">Copiado!</div>
+            <div class="bg-surface border border-t-0 border-chalk/15 px-4 py-3">
+              <p
+                class="font-sans-condensed text-sm font-bold uppercase tracking-wider text-heritage-red"
+              >
+                Heritage Red
+              </p>
+              <p
+                class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest mt-0.5"
+              >
+                #D32B2F — Ação, destaque
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="color-swatch"
+            data-hex="#1E4371"
+            onclick="copyColor(this)"
+          >
+            <div class="h-32 bg-[#1E4371]"></div>
+            <div class="copied-badge">Copiado!</div>
+            <div class="bg-surface border border-t-0 border-chalk/15 px-4 py-3">
+              <p
+                class="font-sans-condensed text-sm font-bold uppercase tracking-wider"
+                style="color: #1e4371"
+              >
+                Heritage Blue
+              </p>
+              <p
+                class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest mt-0.5"
+              >
+                #1E4371 — Polo, elegância
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="color-swatch"
+            data-hex="#D4AF37"
+            onclick="copyColor(this)"
+          >
+            <div class="h-32 bg-[#D4AF37]"></div>
+            <div class="copied-badge text-midnight">Copiado!</div>
+            <div class="bg-surface border border-t-0 border-chalk/15 px-4 py-3">
+              <p
+                class="font-sans-condensed text-sm font-bold uppercase tracking-wider"
+                style="color: #d4af37"
+              >
+                Heritage Gold
+              </p>
+              <p
+                class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest mt-0.5"
+              >
+                #D4AF37 — Premium, combos
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="color-swatch"
+            data-hex="#25D366"
+            onclick="copyColor(this)"
+          >
+            <div class="h-32 bg-[#25D366]"></div>
+            <div class="copied-badge text-midnight">Copiado!</div>
+            <div class="bg-surface border border-t-0 border-chalk/15 px-4 py-3">
+              <p
+                class="font-sans-condensed text-sm font-bold uppercase tracking-wider"
+                style="color: #25d366"
+              >
+                WhatsApp
+              </p>
+              <p
+                class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest mt-0.5"
+              >
+                #25D366 — Botão WhatsApp
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 3. TIPOGRAFIA ──────────────────────────────────── -->
+      <section id="tipog" class="scroll-mt-20">
+        <div class="flex items-center gap-4 mb-10">
+          <span
+            class="font-sans-condensed text-[10px] uppercase tracking-[0.3em] text-heritage-red"
+            >03</span
+          >
+          <h2
+            class="font-sans-condensed text-2xl uppercase tracking-widest font-bold"
+          >
+            Tipografia
+          </h2>
+          <div class="flex-1 h-px bg-chalk/10"></div>
+        </div>
+
+        <div class="space-y-5">
+          <div
+            class="bg-surface border border-chalk/15 p-8 flex flex-col md:flex-row md:items-center gap-6"
+          >
+            <div class="md:w-48 flex-shrink-0">
+              <p
+                class="font-sans-condensed text-xs uppercase tracking-widest text-heritage-red mb-1"
+              >
+                Títulos / Marca
+              </p>
+              <p
+                class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest"
+              >
+                Permanent Marker
+              </p>
+            </div>
+            <div class="flex-1 border-l border-chalk/10 pl-6">
+              <p class="font-brush text-4xl md:text-5xl text-chalk">
+                MK e BALÃO
+              </p>
+              <p class="font-brush text-xl text-chalk/50 mt-1">
+                Barbearia • Piraju
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="bg-surface border border-chalk/15 p-8 flex flex-col md:flex-row md:items-center gap-6"
+          >
+            <div class="md:w-48 flex-shrink-0">
+              <p
+                class="font-sans-condensed text-xs uppercase tracking-widest text-heritage-red mb-1"
+              >
+                Menus / Labels
+              </p>
+              <p
+                class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest"
+              >
+                Oswald
+              </p>
+            </div>
+            <div class="flex-1 border-l border-chalk/10 pl-6 space-y-1">
+              <p
+                class="font-sans-condensed text-3xl uppercase tracking-widest text-chalk font-bold"
+              >
+                CORTE — BARBA — COMBO
+              </p>
+              <p
+                class="font-sans-condensed text-sm uppercase tracking-[0.4em] text-chalk/50"
+              >
+                Acesso Interno • Portal Social Media
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="bg-surface border border-chalk/15 p-8 flex flex-col md:flex-row md:items-center gap-6"
+          >
+            <div class="md:w-48 flex-shrink-0">
+              <p
+                class="font-sans-condensed text-xs uppercase tracking-widest text-heritage-red mb-1"
+              >
+                Corpo / Texto
+              </p>
+              <p
+                class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest"
+              >
+                Inter
+              </p>
+            </div>
+            <div class="flex-1 border-l border-chalk/10 pl-6">
+              <p class="font-sans-body text-chalk/80 leading-relaxed">
+                A MK e BALÃO Barbearia nasceu com uma missão: oferecer cortes
+                precisos, atendimento premium e uma experiência que vai além da
+                cadeira. Cada detalhe é pensado para que você saia diferente.
+              </p>
+              <p class="font-sans-body text-sm text-chalk/40 mt-2">
+                Inter Regular 400 — corpo de texto, descrições
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 4. SERVIÇOS REALIZADOS ─────────────────────────── -->
+      <section id="servicos" class="scroll-mt-20">
+        <div class="flex items-center gap-4 mb-10">
+          <span
+            class="font-sans-condensed text-[10px] uppercase tracking-[0.3em] text-heritage-red"
+            >04</span
+          >
+          <h2
+            class="font-sans-condensed text-2xl uppercase tracking-widest font-bold"
+          >
+            Serviços Realizados
+          </h2>
+          <div class="flex-1 h-px bg-chalk/10"></div>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Presença Digital -->
+          <div class="bg-surface border border-chalk/10 p-5">
+            <p
+              class="font-sans-condensed text-[10px] uppercase tracking-[0.3em] text-chalk/40 mb-4"
+            >
+              🏢 Presença Digital
+            </p>
+            <div class="space-y-2.5">
+              <div class="check-item flex items-center gap-4">
+                <div
+                  class="check-circle w-5 h-5 rounded-full border-2 border-heritage-red bg-heritage-red flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-3 h-3 text-chalk"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-sans-condensed text-sm uppercase tracking-wider text-chalk"
+                >
+                  Perfil profissional criado no Google
+                </p>
+              </div>
+              <div class="check-item flex items-center gap-4">
+                <div
+                  class="check-circle w-5 h-5 rounded-full border-2 border-heritage-red bg-heritage-red flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-3 h-3 text-chalk"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-sans-condensed text-sm uppercase tracking-wider text-chalk"
+                >
+                  Instagram criado —
+                  <span class="text-heritage-red">@mkebalaobarbearia</span>
+                </p>
+              </div>
+              <div class="check-item flex items-center gap-4">
+                <div
+                  class="check-circle w-5 h-5 rounded-full border-2 border-heritage-red bg-heritage-red flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-3 h-3 text-chalk"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-sans-condensed text-sm uppercase tracking-wider text-chalk"
+                >
+                  Email empresarial criado
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Marca & Identidade -->
+          <div class="bg-surface border border-chalk/10 p-5">
+            <p
+              class="font-sans-condensed text-[10px] uppercase tracking-[0.3em] text-chalk/40 mb-4"
+            >
+              🎨 Marca & Identidade
+            </p>
+            <div class="space-y-2.5">
+              <div class="check-item flex items-center gap-4">
+                <div
+                  class="check-circle w-5 h-5 rounded-full border-2 border-heritage-red bg-heritage-red flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-3 h-3 text-chalk"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-sans-condensed text-sm uppercase tracking-wider text-chalk"
+                >
+                  Logotipo desenvolvido
+                </p>
+              </div>
+              <div class="check-item flex items-center gap-4">
+                <div
+                  class="check-circle w-5 h-5 rounded-full border-2 border-heritage-red bg-heritage-red flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-3 h-3 text-chalk"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-sans-condensed text-sm uppercase tracking-wider text-chalk"
+                >
+                  Identidade visual criada
+                </p>
+              </div>
+              <div class="check-item flex items-center gap-4">
+                <div
+                  class="check-circle w-5 h-5 rounded-full border-2 border-heritage-red bg-heritage-red flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-3 h-3 text-chalk"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-sans-condensed text-sm uppercase tracking-wider text-chalk"
+                >
+                  Paleta de cores definida
+                </p>
+              </div>
+              <div class="check-item flex items-center gap-4">
+                <div
+                  class="check-circle w-5 h-5 rounded-full border-2 border-heritage-red bg-heritage-red flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-3 h-3 text-chalk"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-sans-condensed text-sm uppercase tracking-wider text-chalk"
+                >
+                  Estrutura de Social Media — Barbearia Geral
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Media Pessoal -->
+          <div class="bg-surface border border-chalk/10 p-5">
+            <p
+              class="font-sans-condensed text-[10px] uppercase tracking-[0.3em] text-chalk/40 mb-4"
+            >
+              👤 Social Media Pessoal — Barbeiros
+            </p>
+            <div class="space-y-2.5">
+              <div class="check-item flex items-center gap-4">
+                <div
+                  class="check-circle w-5 h-5 rounded-full border-2 border-heritage-red bg-heritage-red flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-3 h-3 text-chalk"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-sans-condensed text-sm uppercase tracking-wider text-chalk"
+                >
+                  Criação e estruturação dos perfis pessoais dos barbeiros
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Site & Agendamento -->
+          <div class="bg-surface border border-chalk/10 p-5">
+            <p
+              class="font-sans-condensed text-[10px] uppercase tracking-[0.3em] text-chalk/40 mb-4"
+            >
+              🌐 Site & Sistema de Agendamento
+            </p>
+            <div class="space-y-2.5">
+              <div class="check-item flex items-center gap-4">
+                <div
+                  class="check-circle w-5 h-5 rounded-full border-2 border-heritage-red bg-heritage-red flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-3 h-3 text-chalk"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-sans-condensed text-sm uppercase tracking-wider text-chalk"
+                >
+                  Site institucional desenvolvido e publicado
+                </p>
+              </div>
+              <div class="check-item flex items-center gap-4">
+                <div
+                  class="check-circle w-5 h-5 rounded-full border-2 border-heritage-red bg-heritage-red flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-3 h-3 text-chalk"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-sans-condensed text-sm uppercase tracking-wider text-chalk"
+                >
+                  Sistema de agendamento online — assistente conversacional
+                </p>
+              </div>
+              <div class="check-item flex items-center gap-4">
+                <div
+                  class="check-circle w-5 h-5 rounded-full border-2 border-heritage-red bg-heritage-red flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-3 h-3 text-chalk"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-sans-condensed text-sm uppercase tracking-wider text-chalk"
+                >
+                  Portal interno com galeria de posts para download
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instagram Destaques & Stories -->
+          <div class="bg-surface border border-chalk/10 p-5">
+            <p
+              class="font-sans-condensed text-[10px] uppercase tracking-[0.3em] text-chalk/40 mb-4"
+            >
+              📸 Instagram — Destaques & Stories
+            </p>
+            <div class="space-y-2.5">
+              <div class="check-item flex items-center gap-4">
+                <div
+                  class="check-circle w-5 h-5 rounded-full border-2 border-heritage-red bg-heritage-red flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-3 h-3 text-chalk"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-sans-condensed text-sm uppercase tracking-wider text-chalk"
+                >
+                  Imagens de Destaques para o Instagram
+                </p>
+              </div>
+              <div class="check-item flex items-center gap-4">
+                <div
+                  class="check-circle w-5 h-5 rounded-full border-2 border-heritage-red bg-heritage-red flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-3 h-3 text-chalk"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-sans-condensed text-sm uppercase tracking-wider text-chalk"
+                >
+                  Story animado do logotipo — 2 versões
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 6. ANIMAÇÕES & DESTAQUES ──────────────────────── -->
+      <section id="animacoes" class="scroll-mt-20">
+        <div class="flex items-center gap-4 mb-3">
+          <span
+            class="font-sans-condensed text-[10px] uppercase tracking-[0.3em] text-heritage-red"
+            >06</span
+          >
+          <h2
+            class="font-sans-condensed text-2xl uppercase tracking-widest font-bold"
+          >
+            Animações & Destaques
+          </h2>
+          <div class="flex-1 h-px bg-chalk/10"></div>
+        </div>
+        <p
+          class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/30 mb-10"
+        >
+          Arquivos:
+          <code class="text-chalk/50">assets/images/destaques.jpg</code>
+          &nbsp;•&nbsp;
+          <code class="text-chalk/50">assets/videos/anima1.mp4</code>
+          &nbsp;•&nbsp;
+          <code class="text-chalk/50">assets/videos/anima2.mp4</code>
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Destaques Instagram -->
+          <div class="bg-surface border border-chalk/15 flex flex-col">
+            <div
+              class="relative overflow-hidden min-h-[200px] flex items-center justify-center bg-midnight/60"
+            >
+              <img
+                src="assets/images/destaques.jpg"
+                alt="Destaques Instagram"
+                class="w-full h-full object-cover"
+                onerror="
+                  this.parentElement.innerHTML =
+                    '<div class=\'w-full h-full flex flex-col items-center justify-center gap-3 p-8\'><svg class=\'w-10 h-10 text-chalk/15\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'square\' stroke-width=\'1.5\' d=\'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z\'/></svg><p class=\'font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/20 text-center\'>Adicione destaques.jpg<br>em assets/images/</p></div>'
+                "
+              />
+            </div>
+            <div
+              class="border-t border-chalk/10 p-4 flex items-center justify-between"
+            >
+              <div>
+                <p
+                  class="font-sans-condensed text-xs font-bold uppercase tracking-wider"
+                >
+                  Destaques Instagram
+                </p>
+                <p
+                  class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest mt-0.5"
+                >
+                  Capas dos highlights
+                </p>
+              </div>
+              <a
+                href="assets/images/destaques.jpg"
+                download
+                class="border border-chalk/20 hover:border-heritage-red hover:text-heritage-red p-2.5 transition-all text-chalk/50 flex-shrink-0"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="square"
+                    stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Animação 1 -->
+          <div class="bg-surface border border-chalk/15 flex flex-col">
+            <div
+              class="relative overflow-hidden min-h-[200px] flex items-center justify-center bg-midnight/60"
+            >
+              <video
+                class="w-full h-full object-cover"
+                loop
+                muted
+                playsinline
+                onmouseenter="this.play()"
+                onmouseleave="this.pause()"
+                ontouchstart="this.paused ? this.play() : this.pause()"
+                onerror="
+                  this.parentElement.innerHTML =
+                    '<div class=\'w-full h-full flex flex-col items-center justify-center gap-3 p-8\'><svg class=\'w-10 h-10 text-chalk/15\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'square\' stroke-width=\'1.5\' d=\'M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z\'/><path stroke-linecap=\'square\' stroke-width=\'1.5\' d=\'M21 12a9 9 0 11-18 0 9 9 0 0118 0z\'/></svg><p class=\'font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/20 text-center\'>Adicione anima1.mp4<br>em assets/videos/</p></div>'
+                "
+              >
+                <source src="assets/videos/anima1.mp4" type="video/mp4" />
+              </video>
+              <div
+                class="absolute bottom-2 right-2 bg-midnight/80 px-2 py-0.5 font-sans-condensed text-[9px] uppercase tracking-widest text-chalk/40 pointer-events-none"
+              >
+                Passe o mouse para reproduzir
+              </div>
+            </div>
+            <div
+              class="border-t border-chalk/10 p-4 flex items-center justify-between"
+            >
+              <div>
+                <p
+                  class="font-sans-condensed text-xs font-bold uppercase tracking-wider"
+                >
+                  Story Animado v1
+                </p>
+                <p
+                  class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest mt-0.5"
+                >
+                  Animação do logotipo
+                </p>
+              </div>
+              <a
+                href="assets/videos/anima1.mp4"
+                download
+                class="border border-chalk/20 hover:border-heritage-red hover:text-heritage-red p-2.5 transition-all text-chalk/50 flex-shrink-0"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="square"
+                    stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Animação 2 -->
+          <div class="bg-surface border border-chalk/15 flex flex-col">
+            <div
+              class="relative overflow-hidden min-h-[200px] flex items-center justify-center bg-midnight/60"
+            >
+              <video
+                class="w-full h-full object-cover"
+                loop
+                muted
+                playsinline
+                onmouseenter="this.play()"
+                onmouseleave="this.pause()"
+                ontouchstart="this.paused ? this.play() : this.pause()"
+                onerror="
+                  this.parentElement.innerHTML =
+                    '<div class=\'w-full h-full flex flex-col items-center justify-center gap-3 p-8\'><svg class=\'w-10 h-10 text-chalk/15\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'square\' stroke-width=\'1.5\' d=\'M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z\'/><path stroke-linecap=\'square\' stroke-width=\'1.5\' d=\'M21 12a9 9 0 11-18 0 9 9 0 0118 0z\'/></svg><p class=\'font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/20 text-center\'>Adicione anima2.mp4<br>em assets/videos/</p></div>'
+                "
+              >
+                <source src="assets/videos/anima2.mp4" type="video/mp4" />
+              </video>
+              <div
+                class="absolute bottom-2 right-2 bg-midnight/80 px-2 py-0.5 font-sans-condensed text-[9px] uppercase tracking-widest text-chalk/40 pointer-events-none"
+              >
+                Passe o mouse para reproduzir
+              </div>
+            </div>
+            <div
+              class="border-t border-chalk/10 p-4 flex items-center justify-between"
+            >
+              <div>
+                <p
+                  class="font-sans-condensed text-xs font-bold uppercase tracking-wider"
+                >
+                  Story Animado v2
+                </p>
+                <p
+                  class="font-sans-condensed text-[10px] text-chalk/40 uppercase tracking-widest mt-0.5"
+                >
+                  Animação do logotipo
+                </p>
+              </div>
+              <a
+                href="assets/videos/anima2.mp4"
+                download
+                class="border border-chalk/20 hover:border-heritage-red hover:text-heritage-red p-2.5 transition-all text-chalk/50 flex-shrink-0"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="square"
+                    stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 5. ACESSO DIGITAL ──────────────────────────────── -->
+      <section id="acesso" class="scroll-mt-20">
+        <div class="flex items-center gap-4 mb-3">
+          <span
+            class="font-sans-condensed text-[10px] uppercase tracking-[0.3em] text-heritage-red"
+            >05</span
+          >
+          <h2
+            class="font-sans-condensed text-2xl uppercase tracking-widest font-bold"
+          >
+            Acesso Digital
+          </h2>
+          <div class="flex-1 h-px bg-chalk/10"></div>
+        </div>
+        <p
+          class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/30 mb-10"
+        >
+          Passe o mouse (ou toque) para revelar • Clique no ícone para copiar
+        </p>
+
+        <div class="space-y-4">
+          <!-- Instagram -->
+          <div class="bg-surface border border-chalk/15 p-6">
+            <div class="flex items-center gap-3 mb-5">
+              <svg
+                class="w-5 h-5 text-chalk/60"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                />
+              </svg>
+              <h3
+                class="font-sans-condensed text-sm uppercase tracking-widest font-bold"
+              >
+                Instagram
+              </h3>
+              <a
+                href="https://www.instagram.com/barbeariamkebalao/"
+                target="_blank"
+                class="ml-auto font-sans-condensed text-[10px] uppercase tracking-widest text-heritage-red hover:underline"
+                >Abrir →</a
+              >
+            </div>
+            <div class="space-y-3">
+              <div
+                class="flex items-center justify-between gap-4 bg-midnight/60 px-4 py-3"
+              >
+                <div>
+                  <p
+                    class="font-sans-condensed text-[9px] uppercase tracking-widest text-chalk/30 mb-1"
+                  >
+                    Usuário
+                  </p>
+                  <p class="font-sans-condensed text-sm tracking-wider">
+                    @barbeariamkebalao
+                  </p>
+                </div>
+                <button
+                  onclick="copyVal('barbeariamkebalao')"
+                  class="text-chalk/30 hover:text-chalk transition-colors flex-shrink-0"
+                  title="Copiar"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="2"
+                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div
+                class="flex items-center justify-between gap-4 bg-midnight/60 px-4 py-3"
+              >
+                <div class="flex-1">
+                  <p
+                    class="font-sans-condensed text-[9px] uppercase tracking-widest text-chalk/30 mb-1"
+                  >
+                    Senha login
+                  </p>
+                  <p
+                    class="cred-value font-sans-condensed text-sm tracking-wider"
+                    data-val="barbeariamkebalao123"
+                  >
+                    barbeariamkebalao123
+                  </p>
+                </div>
+                <button
+                  onclick="copyVal('barbeariamkebalao123')"
+                  class="text-chalk/30 hover:text-chalk transition-colors flex-shrink-0"
+                  title="Copiar"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="2"
+                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div
+                class="flex items-center justify-between gap-4 bg-midnight/60 px-4 py-3"
+              >
+                <div class="flex-1">
+                  <p
+                    class="font-sans-condensed text-[9px] uppercase tracking-widest text-chalk/30 mb-1"
+                  >
+                    Senha do app / telefone
+                  </p>
+                  <p
+                    class="cred-value font-sans-condensed text-sm tracking-wider"
+                    data-val="12345678barber"
+                  >
+                    12345678barber
+                  </p>
+                </div>
+                <button
+                  onclick="copyVal('12345678barber')"
+                  class="text-chalk/30 hover:text-chalk transition-colors flex-shrink-0"
+                  title="Copiar"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="2"
+                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="bg-surface border border-chalk/15 p-6">
+            <div class="flex items-center gap-3 mb-5">
+              <svg
+                class="w-5 h-5 text-chalk/60"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="square"
+                  stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+              <h3
+                class="font-sans-condensed text-sm uppercase tracking-widest font-bold"
+              >
+                Email Empresarial
+              </h3>
+              <a
+                href="mailto:barbeariamkebalao@gmail.com"
+                class="ml-auto font-sans-condensed text-[10px] uppercase tracking-widest text-heritage-red hover:underline"
+                >Abrir →</a
+              >
+            </div>
+            <div class="space-y-3">
+              <div
+                class="flex items-center justify-between gap-4 bg-midnight/60 px-4 py-3"
+              >
+                <div>
+                  <p
+                    class="font-sans-condensed text-[9px] uppercase tracking-widest text-chalk/30 mb-1"
+                  >
+                    Endereço
+                  </p>
+                  <p class="font-sans-condensed text-sm tracking-wider">
+                    barbeariamkebalao@gmail.com
+                  </p>
+                </div>
+                <button
+                  onclick="copyVal('barbeariamkebalao@gmail.com')"
+                  class="text-chalk/30 hover:text-chalk transition-colors flex-shrink-0"
+                  title="Copiar"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="2"
+                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div
+                class="flex items-center justify-between gap-4 bg-midnight/60 px-4 py-3"
+              >
+                <div class="flex-1">
+                  <p
+                    class="font-sans-condensed text-[9px] uppercase tracking-widest text-chalk/30 mb-1"
+                  >
+                    Senha
+                  </p>
+                  <p
+                    class="cred-value font-sans-condensed text-sm tracking-wider"
+                    data-val="barbeariamkebalao123"
+                  >
+                    barbeariamkebalao123
+                  </p>
+                </div>
+                <button
+                  onclick="copyVal('barbeariamkebalao123')"
+                  class="text-chalk/30 hover:text-chalk transition-colors flex-shrink-0"
+                  title="Copiar"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="2"
+                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portal interno -->
+          <div class="bg-surface border border-chalk/15 p-6">
+            <div class="flex items-center gap-3 mb-5">
+              <svg
+                class="w-5 h-5 text-chalk/60"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="square"
+                  stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                />
+              </svg>
+              <h3
+                class="font-sans-condensed text-sm uppercase tracking-widest font-bold"
+              >
+                Portal Interno
+              </h3>
+            </div>
+            <div class="space-y-3">
+              <div
+                class="flex items-center justify-between gap-4 bg-midnight/60 px-4 py-3"
+              >
+                <div>
+                  <p
+                    class="font-sans-condensed text-[9px] uppercase tracking-widest text-chalk/30 mb-1"
+                  >
+                    Logins disponíveis
+                  </p>
+                  <p class="font-sans-condensed text-sm tracking-wider">
+                    mk &nbsp;/&nbsp; gabriel &nbsp;/&nbsp; daniel
+                  </p>
+                </div>
+              </div>
+              <div
+                class="flex items-center justify-between gap-4 bg-midnight/60 px-4 py-3"
+              >
+                <div class="flex-1">
+                  <p
+                    class="font-sans-condensed text-[9px] uppercase tracking-widest text-chalk/30 mb-1"
+                  >
+                    Senha
+                  </p>
+                  <p
+                    class="cred-value font-sans-condensed text-sm tracking-wider"
+                    data-val="mkebalaobarbearia"
+                  >
+                    mkebalaobarbearia
+                  </p>
+                </div>
+                <button
+                  onclick="copyVal('mkebalaobarbearia')"
+                  class="text-chalk/30 hover:text-chalk transition-colors flex-shrink-0"
+                  title="Copiar"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="square"
+                      stroke-width="2"
+                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-chalk/8 mt-24 py-8 text-center">
+      <p
+        class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/20"
+      >
+        MK e BALÃO Barbearia — Piraju, SP — Uso Interno
+      </p>
+    </footer>
+
+    <!-- Toast -->
+    <div id="mm-toast">✓ &nbsp;Copiado!</div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // ── Copiar cor HEX ───────────────────────────────────────
+        function copyColor(el) {
+          const hex = el.getAttribute("data-hex");
+          navigator.clipboard.writeText(hex).catch(() => {
+            const ta = document.createElement("textarea");
+            ta.value = hex;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          });
+          el.classList.add("flashing");
+          el.addEventListener(
+            "animationend",
+            () => el.classList.remove("flashing"),
+            { once: true },
+          );
+          showToast(hex + " copiado!");
+        }
+        window.copyColor = copyColor;
+
+        // ── Copiar valor de credencial ───────────────────────────
+        function copyVal(val) {
+          navigator.clipboard.writeText(val).catch(() => {
+            const ta = document.createElement("textarea");
+            ta.value = val;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          });
+          showToast("Copiado!");
+        }
+        window.copyVal = copyVal;
+
+        // ── Revelar senhas ao hover/touch ─────────────────────────
+        document.querySelectorAll(".cred-value").forEach((el) => {
+          el.classList.add("masked");
+          el.addEventListener("mouseenter", () => el.classList.add("visible"));
+          el.addEventListener("mouseleave", () =>
+            el.classList.remove("visible"),
+          );
+          el.addEventListener(
+            "touchstart",
+            () => {
+              el.classList.toggle("visible");
+            },
+            { passive: true },
+          );
+        });
+
+        // ── Toast ─────────────────────────────────────────────────
+        let toastTimer;
+        function showToast(msg) {
+          const t = document.getElementById("mm-toast");
+          if (!t) return;
+          t.textContent = "✓  " + msg;
+          t.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+        }
+
+        // ── Nav highlight por scroll ──────────────────────────────
+        const sections = document.querySelectorAll("section[id]");
+        const navLinks = document.querySelectorAll(".nav-pill");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const active = document.querySelector(
+                  '.nav-pill[href="#' + e.target.id + '"]',
+                );
+                if (active) active.classList.add("active");
+              }
+            });
+          },
+          { threshold: 0.5 },
+        );
+        sections.forEach((s) => observer.observe(s));
+      })();
+    </script>
+  </body>
+</html>

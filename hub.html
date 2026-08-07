@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub | MK e BALÃO Barbearia</title>
+
+    <!-- Guard: redireciona para login se não houver sessão ativa -->
+    <script>if (!sessionStorage.getItem('mk_portal_user')) { window.location.replace('login.html'); }</script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Oswald:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#0A0A0A', chalk: '#F4F4F2', surface: '#141414',
+                        heritage: { red: '#D32B2F', blue: '#1E4371', gold: '#D4AF37' }
+                    },
+                    fontFamily: {
+                        'brush':          ['"Permanent Marker"', 'cursive'],
+                        'sans-condensed': ['"Oswald"', 'sans-serif'],
+                        'sans-body':      ['"Inter"', 'sans-serif'],
+                    },
+                    borderWidth: { 'classic': '2px' }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+
+    <style>
+        .hub-card {
+            display: flex;
+            flex-direction: column;
+            background: #141414;
+            border: 2px solid rgba(244,244,242,0.1);
+            padding: 28px;
+            text-decoration: none;
+            color: #F4F4F2;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .hub-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(211,43,47,0.06) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .hub-card:hover {
+            border-color: rgba(211,43,47,0.6);
+            transform: translateY(-3px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+        }
+        .hub-card:hover::before { opacity: 1; }
+        .hub-card:hover .hub-arrow { transform: translateX(4px); color: #D32B2F; }
+        .hub-card:hover .hub-icon  { color: #D32B2F; }
+
+        .hub-arrow { transition: transform 0.2s, color 0.2s; }
+        .hub-icon  { transition: color 0.2s; }
+
+        .hub-badge {
+            display: inline-flex;
+            font-family: 'Oswald', sans-serif;
+            font-size: 9px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border: 1px solid;
+        }
+        .hub-badge.public   { color: #D4AF37; border-color: rgba(212,175,55,0.3); }
+        .hub-badge.internal { color: rgba(244,244,242,0.4); border-color: rgba(244,244,242,0.12); }
+        .hub-badge.doc      { color: rgba(244,244,242,0.4); border-color: rgba(244,244,242,0.12); }
+
+        .group-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: rgba(244,244,242,0.25);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .group-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(244,244,242,0.08);
+        }
+    </style>
+</head>
+
+<body class="font-sans-body antialiased bg-midnight text-chalk min-h-screen flex flex-col selection:bg-heritage-red selection:text-chalk">
+
+    <div class="texture-overlay"></div>
+
+    <!-- ── HEADER ────────────────────────────────────────────── -->
+    <header class="flex-shrink-0 border-b border-chalk/8 bg-midnight/95 backdrop-blur-md">
+        <div class="max-w-3xl mx-auto px-5 h-16 flex items-center gap-3">
+            <img src="assets/images/logo-semfundo.png" alt="MK e BALÃO" class="h-8 w-auto object-contain">
+            <span class="font-sans-condensed text-[9px] uppercase tracking-[0.3em] text-heritage-red">Hub de Navegação</span>
+        </div>
+        <div class="h-0.5 barber-pole-bg"></div>
+    </header>
+
+    <!-- ── MAIN ──────────────────────────────────────────────── -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-5 py-12">
+
+        <!-- Título -->
+        <div class="mb-12">
+            <h1 id="hub-title" class="font-brush text-4xl md:text-5xl text-chalk mb-3">Central de Acesso</h1>
+            <p id="hub-subtitle" class="font-sans-condensed text-xs uppercase tracking-widest text-chalk/30">MK e BALÃO Barbearia — todas as páginas em um lugar</p>
+            <!-- Card "Meu Assistente" (visível só quando logado) -->
+            <div id="hub-my-assistant" class="hidden mt-6 p-4 border border-heritage-red/30 bg-surface flex items-center justify-between gap-4">
+                <div>
+                    <p class="font-sans-condensed text-[10px] uppercase tracking-widest text-heritage-red mb-0.5">Meu Assistente</p>
+                    <p id="hub-assistant-label" class="font-sans-condensed text-sm uppercase tracking-wider font-bold">—</p>
+                </div>
+                <a id="hub-assistant-link" href="#" class="font-sans-condensed text-xs uppercase tracking-widest px-4 py-2 border border-chalk/30 hover:border-heritage-red hover:text-heritage-red transition-colors">
+                    Abrir →
+                </a>
+            </div>
+        </div>
+
+        <!-- ── Grupo: Público ─────────────────────────────────── -->
+        <div class="mb-10">
+            <p class="group-label">Público</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <!-- Site Principal -->
+                <a href="index.html" class="hub-card">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="hub-icon text-chalk/40">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                        </div>
+                        <span class="hub-badge public">Público</span>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="font-sans-condensed text-lg uppercase tracking-widest font-bold mb-2">Site Institucional</h2>
+                        <p class="font-sans-body text-xs text-chalk/40 leading-relaxed">Landing page da barbearia — equipe, serviços, galeria, FAQ e agendamento.</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-6 pt-5 border-t border-chalk/8">
+                        <span class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/25">index.html</span>
+                        <svg class="hub-arrow w-4 h-4 text-chalk/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Assistente de Agendamento -->
+                <a href="assistente-agendameto.html" class="hub-card">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="hub-icon text-chalk/40">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                            </svg>
+                        </div>
+                        <span class="hub-badge public">Público</span>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="font-sans-condensed text-lg uppercase tracking-widest font-bold mb-2">Agendamento Online</h2>
+                        <p class="font-sans-body text-xs text-chalk/40 leading-relaxed">Assistente conversacional — escolha serviço, barbeiro, data e horário pelo chat.</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-6 pt-5 border-t border-chalk/8">
+                        <span class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/25">assistente-agendameto.html</span>
+                        <svg class="hub-arrow w-4 h-4 text-chalk/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- ── Grupo: Interno ─────────────────────────────────── -->
+        <div class="mb-10">
+            <p class="group-label">Interno</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <!-- Portal Social Media -->
+                <a href="portal-socia-media.html" class="hub-card">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="hub-icon text-chalk/40">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <span class="hub-badge internal">Interno</span>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="font-sans-condensed text-lg uppercase tracking-widest font-bold mb-2">Portal Social Media</h2>
+                        <p class="font-sans-body text-xs text-chalk/40 leading-relaxed">Repositório de imagens, posts e artes para download. 20 arquivos disponíveis.</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-6 pt-5 border-t border-chalk/8">
+                        <span class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/25">portal-socia-media.html</span>
+                        <svg class="hub-arrow w-4 h-4 text-chalk/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Manual de Marca -->
+                <a href="manual-marca.html" class="hub-card">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="hub-icon text-chalk/40">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                            </svg>
+                        </div>
+                        <span class="hub-badge internal">Interno</span>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="font-sans-condensed text-lg uppercase tracking-widest font-bold mb-2">Manual de Marca</h2>
+                        <p class="font-sans-body text-xs text-chalk/40 leading-relaxed">Paleta de cores, logotipos, tipografia, serviços realizados e acessos digitais.</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-6 pt-5 border-t border-chalk/8">
+                        <span class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/25">manual-marca.html</span>
+                        <svg class="hub-arrow w-4 h-4 text-chalk/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- ── Grupo: Compartilhar ───────────────────────────── -->
+        <div class="mb-10">
+            <p class="group-label">Compartilhar com Clientes</p>
+            <div class="grid grid-cols-1 gap-4">
+
+                <a href="compartilhar.html" class="hub-card">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="hub-icon text-chalk/40">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-width="1.5" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                            </svg>
+                        </div>
+                        <span class="hub-badge public">Público</span>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="font-sans-condensed text-lg uppercase tracking-widest font-bold mb-2">Compartilhar Agendamento</h2>
+                        <p class="font-sans-body text-xs text-chalk/40 leading-relaxed">Copie o link do seu assistente pessoal e envie para o cliente via WhatsApp — ele cai direto no chat com você selecionado.</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-6 pt-5 border-t border-chalk/8">
+                        <span class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/25">compartilhar.html</span>
+                        <svg class="hub-arrow w-4 h-4 text-chalk/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- ── Grupo: Documentos ──────────────────────────────── -->
+        <div>
+            <p class="group-label">Documentos</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <!-- Credenciais -->
+                <a href="credenciais-portal.html" target="_blank" class="hub-card">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="hub-icon text-chalk/40">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <span class="hub-badge doc">Impressão</span>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="font-sans-condensed text-lg uppercase tracking-widest font-bold mb-2">Credenciais — Portal</h2>
+                        <p class="font-sans-body text-xs text-chalk/40 leading-relaxed">Documento para impressão com logins e senha do portal interno dos barbeiros.</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-6 pt-5 border-t border-chalk/8">
+                        <span class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/25">credenciais-portal.html</span>
+                        <svg class="hub-arrow w-4 h-4 text-chalk/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Login -->
+                <a href="login.html" class="hub-card">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="hub-icon text-chalk/40">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <span class="hub-badge doc">Acesso</span>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="font-sans-condensed text-lg uppercase tracking-widest font-bold mb-2">Login</h2>
+                        <p class="font-sans-body text-xs text-chalk/40 leading-relaxed">Tela de autenticação por senha. Entrada para o portal interno dos barbeiros.</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-6 pt-5 border-t border-chalk/8">
+                        <span class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/25">login.html</span>
+                        <svg class="hub-arrow w-4 h-4 text-chalk/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ── FOOTER ─────────────────────────────────────────────── -->
+    <footer class="border-t border-chalk/8 py-6 flex-shrink-0">
+        <div class="max-w-3xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/20">MK e BALÃO Barbearia — Piraju, SP</p>
+            <button id="hub-logout" onclick="hubLogout()" class="hidden font-sans-condensed text-[10px] uppercase tracking-widest text-chalk/20 hover:text-heritage-red transition-colors">
+                Sair da conta
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const BARBERS_HUB = {
+                maikon:  { display: 'MK',     full: 'Maikon (MK)',    file: 'assistente-mk.html',      label: 'Assistente MK' },
+                gabriel: { display: 'Gabriel', full: 'Gabriel',        file: 'assistente-gabriel.html', label: 'Assistente Gabriel' },
+                balao:   { display: 'Daniel',  full: 'Daniel Balão',   file: 'assistente-daniel.html',  label: 'Assistente Daniel Balão' },
+            };
+
+            const user = sessionStorage.getItem('mk_portal_user');
+            if (user && BARBERS_HUB[user]) {
+                const b = BARBERS_HUB[user];
+                document.getElementById('hub-title').textContent    = 'Bem-vindo, ' + b.display + '!';
+                document.getElementById('hub-subtitle').textContent = 'Aqui estão todas as ferramentas da sua área';
+                document.getElementById('hub-my-assistant').classList.remove('hidden');
+                document.getElementById('hub-assistant-label').textContent = b.label;
+                document.getElementById('hub-assistant-link').href = b.file;
+                document.getElementById('hub-logout').classList.remove('hidden');
+            }
+
+            window.hubLogout = function () {
+                sessionStorage.removeItem('mk_portal_user');
+                document.getElementById('hub-title').textContent    = 'Central de Acesso';
+                document.getElementById('hub-subtitle').textContent = 'MK e BALÃO Barbearia — todas as páginas em um lugar';
+                document.getElementById('hub-my-assistant').classList.add('hidden');
+                document.getElementById('hub-logout').classList.add('hidden');
+            };
+        })();
+    </script>
+
+</body>
+</html>

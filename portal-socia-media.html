@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Center | MK e BALÃO Social Media</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#0A0A0A',
+                        chalk: '#F4F4F2',
+                        heritage: {
+                            red: '#D32B2F',
+                            blue: '#1E4371'
+                        },
+                        surface: '#141414'
+                    },
+                    fontFamily: {
+                        'brush': ['"Permanent Marker"', 'cursive'],
+                        'sans-condensed': ['"Oswald"', 'sans-serif'],
+                        'sans-body': ['"Inter"', 'sans-serif'],
+                    },
+                    borderWidth: {
+                        'classic': '2px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #F4F4F2;
+            overflow-x: hidden;
+        }
+
+        /* Textura Vintage */
+        .texture-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Efeito Barber Pole em linhas separadoras */
+        .barber-line {
+            height: 4px;
+            background: repeating-linear-gradient(
+                -45deg,
+                #F4F4F2,
+                #F4F4F2 10px,
+                #D32B2F 10px,
+                #D32B2F 20px,
+                #F4F4F2 20px,
+                #F4F4F2 30px,
+                #1E4371 30px,
+                #1E4371 40px
+            );
+            background-size: 56px 100%;
+        }
+
+        /* Animações UI */
+        .card-enter {
+            animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #D32B2F; }
+
+        /* Masonry Grid Fixes */
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Modal Lightbox & Toast */
+        .glass-modal {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .toast-enter {
+            animation: slideInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .toast-exit {
+            animation: slideOutDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideInUp {
+            from { transform: translate(-50%, 100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        @keyframes slideOutDown {
+            from { transform: translate(-50%, 0); opacity: 1; }
+            to { transform: translate(-50%, 100%); opacity: 0; }
+        }
+        
+        body.modal-open {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="font-sans-body antialiased selection:bg-heritage-red selection:text-chalk">
+    <div class="texture-overlay"></div>
+
+    <!-- Header Principal -->
+    <header class="border-b border-chalk/10 pt-12 pb-8 px-6 lg:px-16 bg-surface/40">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-heritage-red text-chalk px-2.5 py-1 text-xs font-sans-condensed tracking-widest uppercase font-bold border border-chalk/20">Brand Center Oficial</span>
+                    <span class="text-chalk/50 font-sans-condensed tracking-widest text-xs">v2.6 • ASSETS & MEDIA</span>
+                </div>
+                <h1 class="font-brush text-4xl lg:text-6xl text-chalk tracking-wide">MK e BALÃO</h1>
+                <p class="font-sans-condensed uppercase tracking-widest text-chalk/70 mt-1">Repositório Oficial de Mídia, Identidade Visual e Social Media</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="manual-marca.html" class="px-4 py-2.5 bg-transparent text-chalk/50 font-sans-condensed uppercase tracking-widest text-xs border-classic border-chalk/20 hover:border-heritage-red hover:text-heritage-red transition-all">
+                    Manual de Marca
+                </a>
+                <a href="https://www.instagram.com/barbeariamkebalao/" target="_blank" class="px-5 py-2.5 bg-chalk text-midnight font-sans-condensed uppercase tracking-widest text-sm font-bold border-classic border-chalk hover:bg-heritage-red hover:text-chalk transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    Instagram
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barber Line Separator -->
+    <div class="barber-line"></div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-6 lg:px-16 py-10">
+        
+        <!-- Filtros e Busca -->
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-10 pb-6 border-b border-chalk/10" id="filters">
+            <!-- Botões de Filtro -->
+            <div class="flex flex-wrap items-center gap-3">
+                <button class="filter-btn active px-6 py-2 border-classic border-chalk bg-chalk text-midnight font-sans-condensed uppercase tracking-widest text-sm font-bold transition-all" data-filter="all">
+                    Todos
+                </button>
+                <button class="filter-btn px-6 py-2 border-classic border-chalk/40 text-chalk hover:border-chalk hover:bg-surface font-sans-condensed uppercase tracking-widest text-sm font-bold transition-all" data-filter="portfolio">
+                    Portfolio
+                </button>
+                <button class="filter-btn px-6 py-2 border-classic border-chalk/40 text-chalk hover:border-chalk hover:bg-surface font-sans-condensed uppercase tracking-widest text-sm font-bold transition-all" data-filter="campanha">
+                    Campanhas
+                </button>
+            </div>
+
+            <!-- Barra de Busca -->
+            <div class="relative w-full lg:w-72">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-chalk/40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="square" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <input type="text" id="search-input" placeholder="Buscar ex: Nevou, Tesoura, Logo..." class="block w-full pl-10 pr-3 py-2 bg-surface border-classic border-chalk/20 text-chalk placeholder-chalk/40 focus:outline-none focus:border-heritage-red font-sans-condensed uppercase tracking-widest text-sm transition-colors">
+            </div>
+        </div>
+
+        <!-- Galeria gerada dinamicamente pelo JS (array POSTS) -->
+        <div class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6" id="gallery-grid">
+            <!-- Assets inseridos pelo JS renderGallery() -->
+            <!-- cards gerados pelo JS via renderGallery() -->
+                <div class="border-classic border-chalk/20 bg-surface group relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fachada Geral" class="w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                    
+                    <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-start pointer-events-none z-10">
+                        <span class="bg-midnight/90 text-chalk border-classic border-chalk font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1 font-bold">GERAL</span>
+                        <span class="bg-surface/90 text-chalk border border-chalk/20 font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1">FEED 1:1</span>
+                    </div>
+
+                    <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 translate-x-4 group-hover:translate-x-0">
+                        <button onclick="openModal('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Visualizar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="square" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </button>
+                        <button onclick="copyToClipboard('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Copiar Link">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        </button>
+                    </div>
+
+                    <div class="absolute inset-0 bg-midnight/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20">
+                        <button onclick="downloadAsset(this)" data-url="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=100" data-filename="MK_Balao_Fachada_Feed.jpg" class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300 bg-heritage-red text-chalk border-classic border-chalk px-6 py-3 font-sans-condensed uppercase tracking-widest text-sm font-bold flex items-center gap-2 hover:bg-chalk hover:text-midnight">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            Baixar
+                        </button>
+                        <span class="text-[10px] text-chalk/50 font-sans-condensed tracking-widest uppercase mt-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">#fachada #loja</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asset 2: MK Story -->
+            <div class="masonry-item card-enter" data-category="mk" data-tags="mk tesoura corte fade degradê moderno" style="animation-delay: 200ms;">
+                <div class="border-classic border-chalk/20 bg-surface group relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=1067&q=80" alt="MK Fade Story" class="w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                    
+                    <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-start pointer-events-none z-10">
+                        <span class="bg-heritage-red/90 text-chalk border-classic border-chalk font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1 font-bold">MK</span>
+                        <span class="bg-surface/90 text-chalk border border-chalk/20 font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1">STORY 9:16</span>
+                    </div>
+
+                    <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 translate-x-4 group-hover:translate-x-0">
+                        <button onclick="openModal('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&h=1920&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Visualizar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="square" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </button>
+                        <button onclick="copyToClipboard('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&h=1920&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Copiar Link">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        </button>
+                    </div>
+
+                    <div class="absolute inset-0 bg-midnight/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20">
+                        <button onclick="downloadAsset(this)" data-url="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&h=1920&q=100" data-filename="MK_Fade_Story.jpg" class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300 bg-heritage-red text-chalk border-classic border-chalk px-6 py-3 font-sans-condensed uppercase tracking-widest text-sm font-bold flex items-center gap-2 hover:bg-chalk hover:text-midnight">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            Baixar
+                        </button>
+                        <span class="text-[10px] text-chalk/50 font-sans-condensed tracking-widest uppercase mt-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">#corte #fade #mk</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asset 3: Gabriel Feed -->
+            <div class="masonry-item card-enter" data-category="gabriel" data-tags="gabriel barba toalha quente clássico" style="animation-delay: 300ms;">
+                <div class="border-classic border-chalk/20 bg-surface group relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gabriel Barba Clássica" class="w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                    
+                    <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-start pointer-events-none z-10">
+                        <span class="bg-chalk/90 text-midnight border-classic border-chalk font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1 font-bold">GABRIEL</span>
+                        <span class="bg-surface/90 text-chalk border border-chalk/20 font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1">FEED 4:5</span>
+                    </div>
+
+                    <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 translate-x-4 group-hover:translate-x-0">
+                        <button onclick="openModal('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Visualizar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="square" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </button>
+                        <button onclick="copyToClipboard('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Copiar Link">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        </button>
+                    </div>
+
+                    <div class="absolute inset-0 bg-midnight/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20">
+                        <button onclick="downloadAsset(this)" data-url="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=100" data-filename="Gabriel_Barba_Feed.jpg" class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300 bg-heritage-red text-chalk border-classic border-chalk px-6 py-3 font-sans-condensed uppercase tracking-widest text-sm font-bold flex items-center gap-2 hover:bg-chalk hover:text-midnight">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            Baixar
+                        </button>
+                        <span class="text-[10px] text-chalk/50 font-sans-condensed tracking-widest uppercase mt-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">#barba #toalha</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asset 4: Balão Reel/Story -->
+            <div class="masonry-item card-enter" data-category="balao" data-tags="balão nevou platinado reels video" style="animation-delay: 150ms;">
+                <div class="border-classic border-chalk/20 bg-surface group relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=1067&q=80" alt="Balão Nevou Story" class="w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                    
+                    <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-start pointer-events-none z-10">
+                        <span class="bg-heritage-red/90 text-chalk border-classic border-chalk font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1 font-bold">BALÃO</span>
+                        <span class="bg-surface/90 text-chalk border border-chalk/20 font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1">REELS 9:16</span>
+                    </div>
+
+                    <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 translate-x-4 group-hover:translate-x-0">
+                        <button onclick="openModal('https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&h=1920&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Visualizar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="square" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </button>
+                        <button onclick="copyToClipboard('https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&h=1920&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Copiar Link">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        </button>
+                    </div>
+
+                    <div class="absolute inset-0 bg-midnight/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20">
+                        <button onclick="downloadAsset(this)" data-url="https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&h=1920&q=100" data-filename="Balao_Nevou_Reels.jpg" class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300 bg-heritage-red text-chalk border-classic border-chalk px-6 py-3 font-sans-condensed uppercase tracking-widest text-sm font-bold flex items-center gap-2 hover:bg-chalk hover:text-midnight">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            Baixar
+                        </button>
+                        <span class="text-[10px] text-chalk/50 font-sans-condensed tracking-widest uppercase mt-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">#nevou #balao #platinado</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asset 5: Geral Logo / Tipografia -->
+            <div class="masonry-item card-enter" data-category="geral" data-tags="logo logotipo vetor marca identidade png transparente" style="animation-delay: 250ms;">
+                <div class="border-classic border-chalk/20 bg-surface group relative overflow-hidden flex items-center justify-center p-12 bg-[#0A0A0A] aspect-square">
+                    <div class="text-center transition-transform duration-700 group-hover:scale-105">
+                        <span class="font-brush text-5xl text-chalk block mb-2">MK e BALÃO</span>
+                        <div class="h-px w-full bg-chalk/30 mb-2"></div>
+                        <span class="font-sans-condensed uppercase tracking-[0.4em] text-heritage-red text-sm">Barbearia</span>
+                    </div>
+                    
+                    <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-start pointer-events-none z-10">
+                        <span class="bg-midnight/90 text-chalk border-classic border-chalk font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1 font-bold">GERAL</span>
+                        <span class="bg-surface/90 text-chalk border border-chalk/20 font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1">VETOR (PNG)</span>
+                    </div>
+
+                    <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 translate-x-4 group-hover:translate-x-0">
+                        <button onclick="copyToClipboard('#')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Copiar Link">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        </button>
+                    </div>
+
+                    <div class="absolute inset-0 bg-midnight/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20">
+                        <button onclick="downloadAsset(this)" data-url="#" data-filename="Logo_MKBalao_Transparente.png" class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300 bg-heritage-red text-chalk border-classic border-chalk px-6 py-3 font-sans-condensed uppercase tracking-widest text-sm font-bold flex items-center gap-2 hover:bg-chalk hover:text-midnight">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            Baixar Logotipo
+                        </button>
+                        <span class="text-[10px] text-chalk/50 font-sans-condensed tracking-widest uppercase mt-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">#logo #vetor</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asset 6: MK Feed -->
+            <div class="masonry-item card-enter" data-category="mk" data-tags="mk tesoura ferramenta detalhes textura" style="animation-delay: 50ms;">
+                <div class="border-classic border-chalk/20 bg-surface group relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1598887142487-3c854d5ea8f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="MK Tesoura Feed" class="w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                    
+                    <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-start pointer-events-none z-10">
+                        <span class="bg-heritage-red/90 text-chalk border-classic border-chalk font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1 font-bold">MK</span>
+                        <span class="bg-surface/90 text-chalk border border-chalk/20 font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1">FEED 1:1</span>
+                    </div>
+
+                    <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 translate-x-4 group-hover:translate-x-0">
+                        <button onclick="openModal('https://images.unsplash.com/photo-1598887142487-3c854d5ea8f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Visualizar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="square" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </button>
+                        <button onclick="copyToClipboard('https://images.unsplash.com/photo-1598887142487-3c854d5ea8f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Copiar Link">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        </button>
+                    </div>
+
+                    <div class="absolute inset-0 bg-midnight/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20">
+                        <button onclick="downloadAsset(this)" data-url="https://images.unsplash.com/photo-1598887142487-3c854d5ea8f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=100" data-filename="MK_Tesoura_Feed.jpg" class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300 bg-heritage-red text-chalk border-classic border-chalk px-6 py-3 font-sans-condensed uppercase tracking-widest text-sm font-bold flex items-center gap-2 hover:bg-chalk hover:text-midnight">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            Baixar
+                        </button>
+                        <span class="text-[10px] text-chalk/50 font-sans-condensed tracking-widest uppercase mt-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">#tesoura #detalhe #mk</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asset 7: Gabriel Story -->
+            <div class="masonry-item card-enter" data-category="gabriel" data-tags="gabriel social maquina navalha cliente" style="animation-delay: 350ms;">
+                <div class="border-classic border-chalk/20 bg-surface group relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1593720213428-28a5b9e94613?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=1067&q=80" alt="Gabriel Corte Story" class="w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                    
+                    <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-start pointer-events-none z-10">
+                        <span class="bg-chalk/90 text-midnight border-classic border-chalk font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1 font-bold">GABRIEL</span>
+                        <span class="bg-surface/90 text-chalk border border-chalk/20 font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1">STORY 9:16</span>
+                    </div>
+
+                    <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 translate-x-4 group-hover:translate-x-0">
+                        <button onclick="openModal('https://images.unsplash.com/photo-1593720213428-28a5b9e94613?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&h=1920&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Visualizar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="square" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </button>
+                        <button onclick="copyToClipboard('https://images.unsplash.com/photo-1593720213428-28a5b9e94613?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&h=1920&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Copiar Link">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        </button>
+                    </div>
+
+                    <div class="absolute inset-0 bg-midnight/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20">
+                        <button onclick="downloadAsset(this)" data-url="https://images.unsplash.com/photo-1593720213428-28a5b9e94613?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&h=1920&q=100" data-filename="Gabriel_Story.jpg" class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300 bg-heritage-red text-chalk border-classic border-chalk px-6 py-3 font-sans-condensed uppercase tracking-widest text-sm font-bold flex items-center gap-2 hover:bg-chalk hover:text-midnight">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            Baixar
+                        </button>
+                        <span class="text-[10px] text-chalk/50 font-sans-condensed tracking-widest uppercase mt-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">#corte #maquina #social</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asset 8: Balão Feed -->
+            <div class="masonry-item card-enter" data-category="balao" data-tags="balao fade disfarce lateral maquina" style="animation-delay: 400ms;">
+                <div class="border-classic border-chalk/20 bg-surface group relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Balão Fade Feed" class="w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                    
+                    <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-start pointer-events-none z-10">
+                        <span class="bg-heritage-red/90 text-chalk border-classic border-chalk font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1 font-bold">BALÃO</span>
+                        <span class="bg-surface/90 text-chalk border border-chalk/20 font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1">FEED 1:1</span>
+                    </div>
+
+                    <div class="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 translate-x-4 group-hover:translate-x-0">
+                        <button onclick="openModal('https://images.unsplash.com/photo-1622286342621-4bd786c2447c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Visualizar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="square" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </button>
+                        <button onclick="copyToClipboard('https://images.unsplash.com/photo-1622286342621-4bd786c2447c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=100')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Copiar Link">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        </button>
+                    </div>
+
+                    <div class="absolute inset-0 bg-midnight/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20">
+                        <button onclick="downloadAsset(this)" data-url="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=100" data-filename="Balao_Fade_Feed.jpg" class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300 bg-heritage-red text-chalk border-classic border-chalk px-6 py-3 font-sans-condensed uppercase tracking-widest text-sm font-bold flex items-center gap-2 hover:bg-chalk hover:text-midnight">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            Baixar
+                        </button>
+                        <span class="text-[10px] text-chalk/50 font-sans-condensed tracking-widest uppercase mt-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">#fade #disfarce #balao</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Estado Vazio (Caso a busca não retorne nada) -->
+        <div id="empty-state" class="hidden text-center py-24 border border-chalk/10 bg-surface/20 mt-6">
+            <svg class="w-12 h-12 text-chalk/30 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <h3 class="font-sans-condensed uppercase tracking-widest text-lg text-chalk mb-1">Nenhum asset encontrado</h3>
+            <p class="font-sans-body text-chalk/50">Tente selecionar outro filtro ou mudar o termo da busca.</p>
+        </div>
+    </main>
+
+    <!-- Modal Lightbox -->
+    <div id="image-modal" class="fixed inset-0 z-50 hidden items-center justify-center glass-modal p-4 sm:p-8">
+        <button onclick="closeModal()" class="absolute top-6 right-6 text-chalk hover:text-heritage-red transition-colors p-2 z-50">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <div class="relative max-w-5xl w-full h-full flex items-center justify-center">
+            <div class="absolute inset-0 flex items-center justify-center" id="modal-loader">
+                <svg class="w-10 h-10 animate-spin text-chalk/20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            </div>
+            <img id="modal-img" src="" alt="Preview" class="max-h-full max-w-full object-contain border-classic border-chalk/20 shadow-2xl relative z-10 opacity-0 transition-opacity duration-300">
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-chalk text-midnight font-sans-condensed uppercase tracking-widest text-xs font-bold px-6 py-3 border-classic border-midnight shadow-xl flex items-center gap-2">
+        <svg class="w-4 h-4 text-heritage-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span>Link copiado para a área de transferência!</span>
+    </div>
+
+    <script>
+        // ── CATÁLOGO DE POSTS (alimenta a galeria automaticamente) ──────
+        const POSTS = [
+            // Portfolio — trabalhos realizados
+            { file: 'post-001.png', label: 'Trabalho 01', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            { file: 'post-002.png', label: 'Trabalho 02', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            { file: 'post-003.png', label: 'Trabalho 03', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            { file: 'post-004.png', label: 'Trabalho 04', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            { file: 'post-005.png', label: 'Trabalho 05', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            { file: 'post-006.png', label: 'Trabalho 06', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            { file: 'post-007.png', label: 'Trabalho 07', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            { file: 'post-008.png', label: 'Trabalho 08', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            { file: 'post-009.png', label: 'Trabalho 09', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            { file: 'post-010.png', label: 'Trabalho 10', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            { file: 'post-011.png', label: 'Trabalho 11', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            { file: 'post-012.png', label: 'Trabalho 12', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            { file: 'post-013.png', label: 'Trabalho 13', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            { file: 'post-014.png', label: 'Trabalho 14', category: 'portfolio', tags: 'corte barba cabelo trabalho portfolio' },
+            // Campanhas — posts de marketing
+            { file: 'post-estamos-esperando-1.png', label: 'Estamos Esperando por Você', category: 'campanha', tags: 'campanha marketing agendamento esperar' },
+            { file: 'post-estamos-esperando-2.png', label: 'Estamos Esperando por Você v2', category: 'campanha', tags: 'campanha marketing agendamento esperar' },
+            { file: 'post-estamos-esperando-3.png', label: 'Estamos Esperando por Você v3', category: 'campanha', tags: 'campanha marketing agendamento esperar' },
+            { file: 'post-estamos-esperando-4.png', label: 'Estamos Esperando por Você v4', category: 'campanha', tags: 'campanha marketing agendamento esperar' },
+            { file: 'post-seja-tratado-como-rei.png', label: 'Seja Tratado Como um Rei', category: 'campanha', tags: 'campanha marketing premium rei qualidade' },
+            { file: 'post-transforme-seu-estilo.png', label: 'Transforme Seu Estilo', category: 'campanha', tags: 'campanha marketing estilo transformação moda' },
+        ];
+
+        // ── RENDER DA GALERIA ───────────────────────────────────────────
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            if (!grid) return;
+            grid.innerHTML = POSTS.map((post, i) => {
+                const src    = 'social-media/' + post.file;
+                const cat    = post.category;
+                const badge  = cat === 'campanha' ? 'CAMPANHA' : 'PORTFOLIO';
+                const delay  = (i % 8) * 80;
+                return `
+                <div class="masonry-item card-enter mb-6" data-category="${cat}" data-tags="${post.tags}" style="animation-delay:${delay}ms">
+                    <div class="border-classic border-chalk/20 bg-surface group relative overflow-hidden">
+                        <img src="${src}" alt="${post.label}" class="w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                        <div class="absolute top-0 left-0 w-full p-3 flex justify-between items-start pointer-events-none z-10">
+                            <span class="bg-midnight/90 text-chalk border-classic border-chalk font-sans-condensed uppercase tracking-widest text-[10px] px-2 py-1 font-bold">${badge}</span>
+                        </div>
+                        <div class="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 translate-x-4 group-hover:translate-x-0">
+                            <button onclick="openModal('${src}')" class="p-2 bg-midnight/90 border border-chalk/20 text-chalk hover:bg-chalk hover:text-midnight transition-colors" title="Visualizar">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="square" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            </button>
+                        </div>
+                        <div class="absolute inset-0 bg-midnight/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20">
+                            <a href="${src}" download="${post.file}" class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300 bg-heritage-red text-chalk border-classic border-chalk px-6 py-3 font-sans-condensed uppercase tracking-widest text-sm font-bold flex items-center gap-2 hover:bg-chalk hover:text-midnight">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                Baixar
+                            </a>
+                            <span class="text-[10px] text-chalk/60 font-sans-condensed tracking-widest uppercase mt-3 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">${post.label}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // Inicializa a galeria com as imagens locais
+        renderGallery();
+
+        // Referências DOM
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('search-input');
+        const emptyState = document.getElementById('empty-state');
+
+        let currentFilter = 'all';
+        let currentSearchTerm = '';
+
+        // Motor de Filtragem Dupla (Categoria + Busca)
+        function applyFilters() {
+            let visibleCount = 0;
+            const items = document.querySelectorAll('.masonry-item');
+
+            items.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                const itemTags = (item.getAttribute('data-tags') || '').toLowerCase();
+                const itemAlt = (item.querySelector('img') ? item.querySelector('img').getAttribute('alt') : '').toLowerCase();
+                
+                const matchesFilter = (currentFilter === 'all' || itemCategory === currentFilter);
+                const matchesSearch = (currentSearchTerm === '' || itemTags.includes(currentSearchTerm) || itemAlt.includes(currentSearchTerm));
+
+                item.classList.remove('card-enter');
+                void item.offsetWidth; 
+
+                if (matchesFilter && matchesSearch) {
+                    item.style.display = 'block';
+                    item.classList.add('card-enter');
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            if (emptyState) {
+                if (visibleCount === 0) {
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                }
+            }
+        }
+
+        // Evento: Botões de Filtro
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-chalk', 'text-midnight', 'border-chalk');
+                    b.classList.add('border-chalk/40', 'text-chalk');
+                });
+                
+                btn.classList.add('bg-chalk', 'text-midnight', 'border-chalk');
+                btn.classList.remove('border-chalk/40', 'text-chalk');
+
+                currentFilter = btn.getAttribute('data-filter');
+                applyFilters();
+            });
+        });
+
+        // Evento: Barra de Busca (Real-time)
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                currentSearchTerm = e.target.value.toLowerCase().trim();
+                applyFilters();
+            });
+        }
+
+        // Lógica do Modal (Lightbox)
+        const modal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-img');
+        const modalLoader = document.getElementById('modal-loader');
+
+        function openModal(url) {
+            if(url === '#') return;
+            
+            document.body.classList.add('modal-open');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            
+            if (modalImg) modalImg.style.opacity = '0';
+            if (modalLoader) modalLoader.style.display = 'flex';
+            
+            if (modalImg) modalImg.src = url;
+            
+            if (modalImg) {
+                modalImg.onload = () => {
+                    if (modalLoader) modalLoader.style.display = 'none';
+                    modalImg.style.opacity = '1';
+                };
+            }
+        }
+
+        function closeModal() {
+            document.body.classList.remove('modal-open');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            if (modalImg) modalImg.src = '';
+        }
+
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal || e.target.parentElement === modal) {
+                    closeModal();
+                }
+            });
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Lógica do Toast (Copiar Link)
+        function copyToClipboard(url) {
+            if(url === '#') {
+                return;
+            }
+
+            navigator.clipboard.writeText(url).then(() => {
+                showToast();
+            }).catch(err => {
+                const textArea = document.createElement("textarea");
+                textArea.value = url;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast();
+                } catch (err) {
+                    console.error('Falha ao copiar', err);
+                }
+                document.body.removeChild(textArea);
+            });
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            
+            toast.classList.remove('hidden', 'toast-exit');
+            toast.classList.add('toast-enter');
+            
+            setTimeout(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-exit');
+                
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('toast-exit');
+                }, 300);
+            }, 3000);
+        }
+
+        // Lógica de Download Assíncrono
+        async function downloadAsset(buttonElement) {
+            const url = buttonElement.getAttribute('data-url');
+            const filename = buttonElement.getAttribute('data-filename');
+
+            if(url === '#') {
+                return;
+            }
+
+            const originalHTML = buttonElement.innerHTML;
+            buttonElement.innerHTML = `<svg class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> Baixando...`;
+            
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Network response was not ok');
+                
+                const blob = await response.blob();
+                const blobUrl = window.URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = blobUrl;
+                a.download = filename;
+                
+                document.body.appendChild(a);
+                a.click();
+                
+                window.URL.revokeObjectURL(blobUrl);
+                document.body.removeChild(a);
+                
+                buttonElement.innerHTML = `<svg class="w-5 h-5 text-[#25D366]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Concluído!`;
+                buttonElement.classList.add('border-[#25D366]', 'text-[#25D366]');
+                
+                setTimeout(() => {
+                    buttonElement.innerHTML = originalHTML;
+                    buttonElement.classList.remove('border-[#25D366]', 'text-[#25D366]');
+                }, 2000);
+
+            } catch (error) {
+                console.error('Erro ao baixar:', error);
+                buttonElement.innerHTML = originalHTML;
+            }
+        }
+    </script>
+</body>
+</html>
