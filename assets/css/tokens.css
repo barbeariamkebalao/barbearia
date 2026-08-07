@@ -1,0 +1,52 @@
+/* ============================================================
+   MK E BALÃO BARBEARIA — Design Tokens
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;700&family=Permanent+Marker&display=swap');
+
+:root {
+  /* Colors */
+  --color-midnight:    #0A0A0A;
+  --color-surface:     #141414;
+  --color-surface-alt: #1C1C1C;
+  --color-chalk:       #F4F4F2;
+  --color-red:         #D32B2F;
+  --color-blue:        #1E4371;
+  --color-gold:        #D4AF37;
+  --color-whatsapp:    #25D366;
+
+  /* Typography */
+  --font-brush:       'Permanent Marker', cursive;
+  --font-condensed:   'Oswald', sans-serif;
+  --font-body:        'Inter', sans-serif;
+
+  /* Border */
+  --border-classic: 2px solid;
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Base Reset ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-midnight);
+  color: var(--color-chalk);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Selection ─────────────────────────────────────────────── */
+::selection {
+  background-color: var(--color-red);
+  color: var(--color-chalk);
+}
+
+/* ── Custom Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar       { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-midnight); }
+::-webkit-scrollbar-thumb { background: var(--color-red); }
